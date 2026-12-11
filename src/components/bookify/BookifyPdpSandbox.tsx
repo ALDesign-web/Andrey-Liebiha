@@ -14,6 +14,7 @@ import {
   Zap,
 } from "lucide-react";
 import { PDP_TABS } from "./bookifyData";
+import { CleanBookifyViewport } from "./BookifyBrowserFrame";
 
 const SPRING_SMOOTH = { type: "spring" as const, stiffness: 200, damping: 24, mass: 1 };
 const SPRING_SNAPPY = { type: "spring" as const, stiffness: 400, damping: 30, mass: 1 };
@@ -154,32 +155,32 @@ export function BookifyPdpSandbox({ onOpenScreen }: BookifyPdpSandboxProps) {
           >
             {/* Left 7 cols: Real Production Browser Capture */}
             <div className="lg:col-span-7">
-              <div className="rounded-2xl border border-white/[0.11] bg-[#121316] p-2 sm:p-3 shadow-[0_32px_80px_-24px_rgba(0,0,0,0.85)]">
-                <div className="flex items-center justify-between px-2 pb-2.5">
-                  <div className="flex items-center gap-1.5" aria-hidden="true">
-                    <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+              <div className="isolate [transform:translateZ(0)] rounded-2xl overflow-hidden border border-white/[0.11] bg-[#14161A] shadow-[0_32px_80px_-24px_rgba(0,0,0,0.85)]">
+                <div className="flex items-center justify-between gap-3 px-4 h-10 bg-[#17191E] border-b border-white/[0.08]">
+                  <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                    <span className="w-2.5 h-2.5 rounded-full bg-white/[0.16]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-white/[0.16]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-white/[0.16]" />
                   </div>
-                  <span className="text-[11px] font-mono text-[#adb3b7] truncate max-w-[230px] sm:max-w-none">
+                  <span className="text-[11px] font-mono text-[#adb3b7] truncate max-w-[230px] sm:max-w-none px-3 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.07]">
                     bookify.com.ua/books/classics/joan-blaeu-atlas-maior
                   </span>
                   {onOpenScreen ? (
                     <button
                       type="button"
                       onClick={() => onOpenScreen(activeTab.src)}
-                      className="min-h-[32px] min-w-[32px] px-2 rounded-lg text-[11px] font-mono text-[#adb3b7] hover:text-[#f2f5f1] hover:bg-white/[0.06] inline-flex items-center gap-1 transition-colors"
+                      className="min-h-[32px] min-w-[32px] px-2 rounded-lg text-[11px] font-mono text-[#adb3b7] hover:text-[#f2f5f1] hover:bg-white/[0.06] inline-flex items-center gap-1 transition-colors shrink-0 cursor-pointer"
                       aria-label={`Open full resolution view of ${activeTab.label}`}
                     >
                       <Maximize2 className="w-3 h-3 text-[#ff7235]" aria-hidden="true" />
                       <span className="hidden sm:inline">Zoom</span>
                     </button>
                   ) : (
-                    <span className="w-6" />
+                    <span className="w-6 shrink-0" />
                   )}
                 </div>
 
-                <div className="relative aspect-[1600/1341] w-full rounded-xl overflow-hidden bg-white border border-white/10">
+                <div className="relative w-full bg-white">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={activeTab.id}
@@ -187,16 +188,8 @@ export function BookifyPdpSandbox({ onOpenScreen }: BookifyPdpSandboxProps) {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0, transition: { duration: 0.12 } }}
                       transition={shouldReduceMotion ? { duration: 0.01 } : { duration: 0.22 }}
-                      className="relative w-full h-full"
                     >
-                      <Image
-                        src={activeTab.src}
-                        alt={activeTab.alt}
-                        width={1600}
-                        height={1341}
-                        unoptimized
-                        className="w-full h-full object-cover object-top"
-                      />
+                      <CleanBookifyViewport src={activeTab.src} alt={activeTab.alt} />
                     </motion.div>
                   </AnimatePresence>
                 </div>

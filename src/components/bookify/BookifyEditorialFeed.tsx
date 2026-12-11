@@ -6,6 +6,7 @@ import { ArrowRight, Maximize2 } from "lucide-react";
 import type { ProjectHeroVideo } from "@/types/portfolio";
 import { BOOKIFY_GALLERY_SCREENS, type BookifyGalleryItem } from "./bookifyData";
 import { StudioMonitorMockup } from "./StudioMonitorMockup";
+import { BookifyBrowserFrame } from "./BookifyBrowserFrame";
 
 interface BookifyEditorialFeedProps {
   heroVideo?: ProjectHeroVideo;
@@ -84,25 +85,21 @@ const CURATED_COVER_PLATES = [
     src: "/projects/bookify/figma-assets/771ab47fb43ff14aa8ec4283df30334674f165b7.png",
     alt: "Alfred Hitchcock Complete Films collector edition cover",
     label: "Hitchcock · 95/100",
-    trimBottomShadow: false,
   },
   {
-    src: "/projects/bookify/figma-assets/cb1ebd81305b085ea88b8b6109026481582a42ab.png",
+    src: "/projects/bookify/figma-assets/cover-helmut-newton.png",
     alt: "Helmut Newton Berlin Berlin monograph cover",
     label: "Helmut Newton · ₴ 470",
-    trimBottomShadow: true,
   },
   {
-    src: "/projects/bookify/figma-assets/38682e0d4f6b44d0aee6e630927707c929bb5b2b.png",
+    src: "/projects/bookify/figma-assets/cover-david-bailey.png",
     alt: "David Bailey Eighties portrait archive cover",
     label: "David Bailey · ₴ 400",
-    trimBottomShadow: true,
   },
   {
     src: "/projects/bookify/figma-assets/80fcf9151b6918d31292dc44b87e5118d73a319e.png",
     alt: "The New York Times Cultured Traveler clothbound edition cover",
     label: "Cultured Traveler · 95/100",
-    trimBottomShadow: false,
   },
 ];
 
@@ -110,69 +107,6 @@ function getScreenById(id: string): { item: BookifyGalleryItem; index: number } 
   const index = BOOKIFY_GALLERY_SCREENS.findIndex((screen) => screen.id === id);
   const safeIndex = index >= 0 ? index : 0;
   return { item: BOOKIFY_GALLERY_SCREENS[safeIndex], index: safeIndex };
-}
-
-interface EditorialBrowserFrameProps {
-  item: BookifyGalleryItem;
-  url: string;
-  onInspect: () => void;
-  tone?: "dark" | "light";
-}
-
-/**
- * Clean minimal macOS browser window that trims the legacy dark screenshot chrome
- * from Bookify's 1600x1341 captures (74px top bar, 5-9px outer edges) so every screen
- * sits inside a unified light Kfin-grade window.
- */
-function EditorialBrowserFrame({
-  item,
-  url,
-  onInspect,
-  tone = "dark",
-}: EditorialBrowserFrameProps) {
-  const frameShadow =
-    tone === "dark"
-      ? "shadow-[0_28px_70px_-16px_rgba(0,0,0,0.62)] ring-1 ring-white/12"
-      : "shadow-[0_20px_55px_-20px_rgba(20,23,24,0.18)] ring-1 ring-black/[0.08]";
-
-  return (
-    <button
-      type="button"
-      onClick={onInspect}
-      aria-label={`Inspect ${item.title} fullscreen`}
-      className={`group block w-full text-left rounded-[16px] sm:rounded-[20px] overflow-hidden bg-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 cursor-pointer ${frameShadow}`}
-    >
-      {/* Unified minimal light macOS browser bar */}
-      <div className="flex items-center justify-between gap-3 px-3.5 sm:px-4 h-9 bg-[#F7F7F7] border-b border-black/[0.07]">
-        <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#D8DBD9]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#D8DBD9]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#D8DBD9]" />
-        </div>
-
-        <span className="text-[11px] font-mono text-[#6E7371] truncate max-w-[68%] px-3 py-0.5 rounded-full bg-white border border-black/[0.06]">
-          {url}
-        </span>
-
-        <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-[0.1em] text-[#6E7371] group-hover:text-[#141718] transition-colors shrink-0">
-          <Maximize2 className="w-3 h-3" aria-hidden="true" />
-          <span className="hidden sm:inline">Zoom</span>
-        </span>
-      </div>
-
-      {/* Surgically trimmed 1584x1256 clean UI viewport (strips baked 74px dark header & outer 9px edge) */}
-      <div className="relative w-full aspect-[1584/1256] overflow-hidden bg-white">
-        <Image
-          src={item.src}
-          alt={item.title}
-          width={item.width}
-          height={item.height}
-          unoptimized
-          className="absolute -top-[6.05%] -left-[0.4%] w-[101.1%] max-w-none h-auto block transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.012]"
-        />
-      </div>
-    </button>
-  );
 }
 
 /**
@@ -183,7 +117,6 @@ export function BookifyEditorialFeed({
   heroVideo,
   onOpenLightbox,
 }: BookifyEditorialFeedProps) {
-  const spreadScreen = getScreenById("gallery-spread");
   const reviewsScreen = getScreenById("gallery-reviews");
   const actionScreen = getScreenById("gallery-action");
   const catalogScreen = getScreenById("gallery-catalog");
@@ -568,11 +501,16 @@ export function BookifyEditorialFeed({
 
                 {/* Right Clean Browser Window */}
                 <div className="lg:col-span-8">
-                  <EditorialBrowserFrame
-                    item={item}
+                  <BookifyBrowserFrame
+                    src={item.src}
+                    alt={item.title}
+                    width={item.width}
+                    height={item.height}
                     url={chapter.url}
+                    chrome="light"
+                    elevation="dark"
                     onInspect={() => onOpenLightbox(index)}
-                    tone="dark"
+                    inspectLabel={`Inspect ${item.title} fullscreen`}
                   />
                 </div>
               </div>
@@ -582,67 +520,38 @@ export function BookifyEditorialFeed({
       </div>
 
       {/* ====================================================================
-          PLATE 4: TACTILE SPREAD BREATHER + SOCIAL PROOF & CROSS-SELL (STONE)
+          PLATE 4: SOCIAL PROOF & CROSS-SELL CONVERSION (ARCHIVAL STONE)
          ==================================================================== */}
-      <div className="bg-[#F5F4F2] text-[#141718] px-6 sm:px-10 lg:px-14 py-16 sm:py-24 space-y-14 sm:space-y-20">
-        {/* Top Visual Breather: Macro Collector Spread */}
-        <div>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-8 sm:mb-10">
-            <div className="lg:col-span-7">
-              <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#686D6B] mb-2">
-                Tactile Detail
-              </p>
-              <h3 className="text-2xl sm:text-4xl font-medium tracking-[-0.03em] text-[#141718]">
-                Physical confidence before purchase
-              </h3>
-            </div>
-            <p className="lg:col-span-5 text-sm text-[#555A58] leading-relaxed lg:text-right">
-              Close-up folio spreads replicate flipping a physical book in a gallery.
+      <div className="bg-[#F5F4F2] text-[#141718] px-6 sm:px-10 lg:px-14 py-14 sm:py-20 space-y-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+          <div className="lg:col-span-7">
+            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#686D6B] mb-2">
+              Social Proof &amp; AOV
             </p>
+            <h3 className="text-2xl sm:text-4xl font-medium tracking-[-0.03em] text-[#141718]">
+              Collector trust beside checkout
+            </h3>
           </div>
-
-          <button
-            type="button"
-            onClick={() => onOpenLightbox(spreadScreen.index)}
-            aria-label={`Inspect ${spreadScreen.item.title} fullscreen`}
-            className="group block w-full text-left rounded-[20px] sm:rounded-[24px] overflow-hidden bg-white border border-black/[0.07] shadow-[0_24px_60px_-24px_rgba(20,23,24,0.18)] cursor-pointer"
-          >
-            <div className="relative w-full aspect-[1600/1080] sm:aspect-[16/9.6] overflow-hidden bg-white">
-              <Image
-                src={spreadScreen.item.src}
-                alt={spreadScreen.item.title}
-                width={spreadScreen.item.width}
-                height={spreadScreen.item.height}
-                unoptimized
-                className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.018]"
-              />
-            </div>
-            <div className="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 bg-white border-t border-black/[0.06]">
-              <div>
-                <p className="text-sm font-medium text-[#141718]">
-                  {spreadScreen.item.title}
-                </p>
-                <p className="text-xs text-[#636866] mt-0.5">
-                  {spreadScreen.item.caption}
-                </p>
-              </div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#525755] group-hover:text-[#141718] shrink-0 transition-colors">
-                <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline">Inspect spread</span>
-              </span>
-            </div>
-          </button>
+          <p className="lg:col-span-5 text-sm text-[#555A58] leading-relaxed lg:text-right">
+            Verified reviews stay one tab away from Purchase Now while related monographs lift
+            order value.
+          </p>
         </div>
 
-        {/* Lower Asymmetric 7/5 Pair: Verified Reviews + Cross-Sell Bridge */}
+        {/* Asymmetric 7/5 Pair: Verified Reviews + Cross-Sell Bridge */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left 7 cols: In-Context Reviews Screen */}
           <div className="lg:col-span-7 space-y-4">
-            <EditorialBrowserFrame
-              item={reviewsScreen.item}
+            <BookifyBrowserFrame
+              src={reviewsScreen.item.src}
+              alt={reviewsScreen.item.title}
+              width={reviewsScreen.item.width}
+              height={reviewsScreen.item.height}
               url="bookify.com.ua/books/classics/joan-blaeu-atlas-maior#reviews"
+              chrome="light"
+              elevation="light"
               onInspect={() => onOpenLightbox(reviewsScreen.index)}
-              tone="light"
+              inspectLabel={`Inspect ${reviewsScreen.item.title} fullscreen`}
             />
             <div className="px-1">
               <p className="text-sm font-medium text-[#141718]">
@@ -706,9 +615,9 @@ export function BookifyEditorialFeed({
          ==================================================================== */}
       <div className="grid grid-cols-1 lg:grid-cols-2">
         {/* Left Half: Deep Charcoal Philosophy Ledger */}
-        <div className="bg-[#131618] text-[#F2F5F1] px-6 sm:px-10 lg:px-12 py-14 sm:py-18 flex flex-col justify-between gap-12">
+        <div className="bg-[#131618] text-[#F2F5F1] px-6 sm:px-10 lg:px-12 py-12 sm:py-16 flex flex-col justify-center gap-10">
           <div>
-            <div className="flex items-center justify-between gap-4 mb-10">
+            <div className="flex items-center justify-between gap-4 mb-8">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/projects/bookify/figma-assets/3013-34.svg"
@@ -729,7 +638,7 @@ export function BookifyEditorialFeed({
             </p>
           </div>
 
-          <ul className="divide-y divide-white/[0.1] border-t border-white/[0.1]">
+          <ul className="divide-y divide-white/[0.1] border-y border-white/[0.1]">
             {DESIGN_PRINCIPLES.map((principle) => (
               <li
                 key={principle.index}
@@ -757,24 +666,19 @@ export function BookifyEditorialFeed({
           </ul>
         </div>
 
-        {/* Right Half: Warm Archival Paper + Real Collector Editions Collage */}
-        <div className="bg-[#EAE9E5] text-[#141718] px-6 sm:px-10 lg:px-12 py-14 sm:py-18 flex flex-col justify-between gap-8">
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 pb-2 sm:pb-6">
-            {CURATED_COVER_PLATES.map((cover, i) => (
-              <figure
-                key={cover.src}
-                className={i % 2 === 1 ? "sm:translate-y-5" : ""}
-              >
-                <div className="rounded-xl overflow-hidden bg-white shadow-[0_18px_40px_-14px_rgba(20,23,24,0.28)] ring-1 ring-black/[0.06] aspect-[3/4]">
+        {/* Right Half: Warm Archival Paper + Strict Aligned 2x2 Editions Grid */}
+        <div className="bg-[#EAE9E5] text-[#141718] px-6 sm:px-10 lg:px-12 py-12 sm:py-16 flex flex-col justify-between gap-8">
+          <div className="grid grid-cols-2 gap-5 sm:gap-6 max-w-[430px] mx-auto w-full">
+            {CURATED_COVER_PLATES.map((cover) => (
+              <figure key={cover.src}>
+                <div className="isolate [transform:translateZ(0)] rounded-xl overflow-hidden bg-[#141718] shadow-[0_18px_40px_-14px_rgba(20,23,24,0.28)] ring-1 ring-black/[0.08] aspect-[7/10]">
                   <Image
                     src={cover.src}
                     alt={cover.alt}
-                    width={600}
-                    height={800}
+                    width={490}
+                    height={700}
                     unoptimized
-                    className={`w-full h-full object-cover block ${
-                      cover.trimBottomShadow ? "object-top scale-[1.09] origin-top" : ""
-                    }`}
+                    className="w-full h-full object-cover object-center block"
                   />
                 </div>
                 <figcaption className="text-[11px] font-mono text-[#525755] mt-2.5">
@@ -784,7 +688,7 @@ export function BookifyEditorialFeed({
             ))}
           </div>
 
-          <div className="pt-4 sm:pt-6 border-t border-black/[0.08] flex items-center justify-between text-[11px] font-mono text-[#5C615F]">
+          <div className="pt-4 border-t border-black/[0.08] flex items-center justify-between text-[11px] font-mono text-[#5C615F] max-w-[430px] mx-auto w-full">
             <span>Curated Taschen Archive</span>
             <span>UAH · USD Dual Storefront</span>
           </div>

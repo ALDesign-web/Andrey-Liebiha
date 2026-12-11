@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ArrowRight, Lock, Smartphone, Globe, Layers } from "lucide-react";
 import { PROJECTS_DATA } from "@/data/portfolioData";
 import { Interactive3DPhone } from "@/components/mahjong/Interactive3DPhone";
+import { BookifyBrowserFrame } from "@/components/bookify/BookifyBrowserFrame";
 
 export function ProjectsShowcase() {
   const mahjong = PROJECTS_DATA.find((p) => p.slug === "expedition-mahjong") ?? PROJECTS_DATA[0];
@@ -204,15 +205,14 @@ export function ProjectsShowcase() {
               className="lg:col-span-7 bg-[#08090a] p-4 sm:p-10 flex items-center justify-center relative overflow-hidden group border-b lg:border-b-0 lg:border-l border-white/[0.07] order-1 lg:order-2"
               aria-label={`Open ${bookify.title} case study`}
             >
-              <div className="relative w-full aspect-[16/12] rounded-2xl overflow-hidden border border-white/10 shadow-2xl group-hover:scale-[1.01] transition-transform duration-300">
-                <Image
-                  src="/projects/bookify/crop_checkout.webp"
-                  alt="Bookify product page featuring Joan Blaeu Atlas Maior with inline Purchase Now express tab"
-                  fill
-                  sizes="(max-width: 1024px) 92vw, 660px"
-                  className="object-cover object-top"
-                />
-              </div>
+              <BookifyBrowserFrame
+                src="/projects/bookify/crop_checkout.webp"
+                url="bookify.com.ua/books/classics/joan-blaeu-atlas-maior"
+                alt="Bookify product page featuring Joan Blaeu Atlas Maior with inline Purchase Now express tab"
+                chrome="dark"
+                elevation="dark"
+                className="group-hover:scale-[1.01] transition-transform duration-300"
+              />
             </Link>
           </div>
         </article>

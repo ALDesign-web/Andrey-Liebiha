@@ -34,6 +34,7 @@ import {
 import { BookifyPdpSandbox } from "./BookifyPdpSandbox";
 import { ArchivalPrintLoupe } from "./ArchivalPrintLoupe";
 import { BookifyEditorialFeed } from "./BookifyEditorialFeed";
+import { BookifyBrowserFrame } from "./BookifyBrowserFrame";
 import { CaseStudyHeroVideo } from "@/components/CaseStudyHeroVideo";
 
 const SPRING_SNAPPY = { type: "spring" as const, stiffness: 400, damping: 30, mass: 1 };
@@ -194,19 +195,17 @@ export function BookifyCaseStudy({ project, nextProject }: BookifyCaseStudyProps
                   initial={shouldReduceMotion ? false : { opacity: 0, y: 24, scale: 0.97 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={shouldReduceMotion ? { duration: 0.01 } : SPRING_SNAPPY}
-                  className="rounded-2xl border border-white/[0.12] bg-[#121316] p-2.5 sm:p-3.5 shadow-[0_36px_90px_-24px_rgba(0,0,0,0.85)]"
                 >
-                  <div className="aspect-[1600/1341] w-full rounded-xl overflow-hidden bg-white">
-                    <Image
-                      src="/projects/bookify/crop_product_detail.webp"
-                      alt="Bookify flagship collector page featuring Joan Blaeu Atlas Maior Of 1665"
-                      width={1600}
-                      height={1341}
-                      priority
-                      unoptimized
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
+                  <BookifyBrowserFrame
+                    src="/projects/bookify/crop_product_detail.webp"
+                    url="bookify.com.ua/books/classics/joan-blaeu-atlas-maior"
+                    alt="Bookify flagship collector page featuring Joan Blaeu Atlas Maior Of 1665"
+                    chrome="dark"
+                    elevation="dark"
+                    priority
+                    onInspect={() => openLightboxBySrc("/projects/bookify/crop_product_detail.webp")}
+                    inspectLabel="Inspect Bookify flagship collector page fullscreen"
+                  />
                 </motion.div>
               </motion.div>
             </div>
@@ -594,30 +593,24 @@ export function BookifyCaseStudy({ project, nextProject }: BookifyCaseStudyProps
 
             {/* Right 7 cols: Full Curated Catalog Showcase */}
             <div className="lg:col-span-7">
-              <button
-                type="button"
-                onClick={() => openLightboxBySrc("/projects/bookify/crop_catalog_browser.webp")}
-                className="group w-full text-left rounded-2xl border border-white/[0.11] bg-[#121316] p-4 sm:p-5 transition-colors hover:border-[#ff7235]/45 cursor-pointer"
-                aria-label="Inspect full Bookify Editorial Collector Catalog screenshot"
-              >
-                <div className="aspect-[1600/1341] w-full rounded-xl overflow-hidden bg-white">
-                  <Image
-                    src="/projects/bookify/crop_catalog_browser.webp"
-                    alt="Bookify editorial catalog displaying Alfred Hitchcock 95/100 highlight and New Arrivals grid"
-                    width={1600}
-                    height={1341}
-                    unoptimized
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
-                  />
-                </div>
-                <div className="flex items-center justify-between gap-4 pt-4 px-0.5 text-xs font-mono text-[#adb3b7]">
-                  <span>Catalog Hierarchy: 95/100 Feature + New Arrivals</span>
-                  <span className="inline-flex items-center gap-1 text-[#f2f5f1] group-hover:text-[#ff7235] transition-colors shrink-0">
-                    Inspect
-                    <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  </span>
-                </div>
-              </button>
+              <BookifyBrowserFrame
+                src="/projects/bookify/crop_catalog_browser.webp"
+                url="bookify.com.ua/catalog/art-collections"
+                alt="Bookify editorial catalog displaying Alfred Hitchcock 95/100 highlight and New Arrivals grid"
+                chrome="dark"
+                elevation="dark"
+                onInspect={() => openLightboxBySrc("/projects/bookify/crop_catalog_browser.webp")}
+                inspectLabel="Inspect full Bookify Editorial Collector Catalog screenshot"
+                footer={
+                  <div className="flex items-center justify-between gap-4 px-5 py-3.5 bg-[#121316] border-t border-white/[0.08] text-xs font-mono text-[#adb3b7]">
+                    <span>Catalog Hierarchy: 95/100 Feature + New Arrivals</span>
+                    <span className="inline-flex items-center gap-1 text-[#f2f5f1] group-hover:text-[#ff7235] transition-colors shrink-0">
+                      Inspect
+                      <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                }
+              />
             </div>
           </div>
 
