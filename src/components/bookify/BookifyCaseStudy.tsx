@@ -33,6 +33,8 @@ import {
 } from "./bookifyData";
 import { BookifyPdpSandbox } from "./BookifyPdpSandbox";
 import { ArchivalPrintLoupe } from "./ArchivalPrintLoupe";
+import { BookifyEditorialFeed } from "./BookifyEditorialFeed";
+import { CaseStudyHeroVideo } from "@/components/CaseStudyHeroVideo";
 
 const SPRING_SNAPPY = { type: "spring" as const, stiffness: 400, damping: 30, mass: 1 };
 const SPRING_SMOOTH = { type: "spring" as const, stiffness: 200, damping: 24, mass: 1 };
@@ -243,6 +245,18 @@ export function BookifyCaseStudy({ project, nextProject }: BookifyCaseStudyProps
           </dl>
         </div>
       </section>
+
+      {/* ====================================================================
+          PRODUCT SHOWCASE REEL (FIGMA-GROUNDED REMOTION)
+         ==================================================================== */}
+      {project.heroVideo && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <CaseStudyHeroVideo
+            video={project.heroVideo}
+            projectTitle={project.title}
+          />
+        </div>
+      )}
 
       {/* ====================================================================
           ACT II: MONUMENTAL CRO PROOF & FUNNEL COMPARATOR
@@ -480,8 +494,8 @@ export function BookifyCaseStudy({ project, nextProject }: BookifyCaseStudyProps
           ACT V: REBRAND & DUAL-LOCALE MERCHANDISING
          ==================================================================== */}
       <section className="py-20 sm:py-28 border-b border-white/[0.08]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 lg:space-y-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
             {/* Left 5 cols: Interactive Dual-Locale Switcher */}
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
@@ -541,34 +555,36 @@ export function BookifyCaseStudy({ project, nextProject }: BookifyCaseStudyProps
                       : { opacity: 0, y: -6, transition: { duration: 0.14 } }
                   }
                   transition={shouldReduceMotion ? { duration: 0.01 } : SPRING_SNAPPY}
-                  className="space-y-4 rounded-2xl bg-[#121316] border border-white/[0.09] p-5"
+                  className="flex flex-col justify-between gap-4 rounded-2xl bg-[#121316] border border-white/[0.09] p-5 sm:p-6 min-h-[440px]"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
-                    <span className="text-sm font-semibold text-[#f2f5f1]">
-                      {activeLocale.title}
-                    </span>
-                    <span className="text-xs font-mono text-[#ff7235]">
-                      {activeLocale.currencyRange}
-                    </span>
-                  </div>
-                  <p className="text-sm text-[#adb3b7] leading-relaxed">{activeLocale.summary}</p>
-                  <div className="space-y-2 pt-2">
-                    {activeLocale.featuredEditions.map((edition) => (
-                      <div
-                        key={edition.title}
-                        className="flex items-center justify-between gap-3 py-1.5 border-b border-white/[0.05] last:border-b-0 text-xs"
-                      >
-                        <div>
-                          <div className="font-medium text-[#f2f5f1]">{edition.title}</div>
-                          <div className="font-mono text-[#adb3b7]">{edition.meta}</div>
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
+                      <span className="text-sm font-semibold text-[#f2f5f1]">
+                        {activeLocale.title}
+                      </span>
+                      <span className="text-xs font-mono text-[#ff7235]">
+                        {activeLocale.currencyRange}
+                      </span>
+                    </div>
+                    <p className="text-sm text-[#adb3b7] leading-relaxed">{activeLocale.summary}</p>
+                    <div className="space-y-2 pt-1">
+                      {activeLocale.featuredEditions.map((edition) => (
+                        <div
+                          key={edition.title}
+                          className="flex items-center justify-between gap-3 py-1.5 border-b border-white/[0.05] last:border-b-0 text-xs"
+                        >
+                          <div>
+                            <div className="font-medium text-[#f2f5f1]">{edition.title}</div>
+                            <div className="font-mono text-[#adb3b7]">{edition.meta}</div>
+                          </div>
+                          <span className="font-mono font-semibold text-[#ff7235] tabular-nums shrink-0">
+                            {edition.price}
+                          </span>
                         </div>
-                        <span className="font-mono font-semibold text-[#ff7235] tabular-nums shrink-0">
-                          {edition.price}
-                        </span>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
-                  <div className="pt-2 flex items-center gap-2 text-xs font-mono text-[#e7ece5]">
+                  <div className="pt-3 border-t border-white/[0.06] flex items-center gap-2 text-xs font-mono text-[#e7ece5]">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#ff7235]" aria-hidden="true" />
                     <span>Routing: {activeLocale.fulfillment}</span>
                   </div>
@@ -581,7 +597,7 @@ export function BookifyCaseStudy({ project, nextProject }: BookifyCaseStudyProps
               <button
                 type="button"
                 onClick={() => openLightboxBySrc("/projects/bookify/crop_catalog_browser.webp")}
-                className="group w-full text-left rounded-2xl border border-white/[0.11] bg-[#121316] p-2.5 sm:p-3 transition-colors hover:border-[#ff7235]/45"
+                className="group w-full text-left rounded-2xl border border-white/[0.11] bg-[#121316] p-4 sm:p-5 transition-colors hover:border-[#ff7235]/45 cursor-pointer"
                 aria-label="Inspect full Bookify Editorial Collector Catalog screenshot"
               >
                 <div className="aspect-[1600/1341] w-full rounded-xl overflow-hidden bg-white">
@@ -594,9 +610,9 @@ export function BookifyCaseStudy({ project, nextProject }: BookifyCaseStudyProps
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
                   />
                 </div>
-                <div className="flex items-center justify-between px-2 pt-3 pb-1 text-xs font-mono text-[#adb3b7]">
+                <div className="flex items-center justify-between gap-4 pt-4 px-0.5 text-xs font-mono text-[#adb3b7]">
                   <span>Catalog Hierarchy: 95/100 Feature + New Arrivals</span>
-                  <span className="inline-flex items-center gap-1 text-[#f2f5f1] group-hover:text-[#ff7235] transition-colors">
+                  <span className="inline-flex items-center gap-1 text-[#f2f5f1] group-hover:text-[#ff7235] transition-colors shrink-0">
                     Inspect
                     <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
                   </span>
@@ -606,7 +622,7 @@ export function BookifyCaseStudy({ project, nextProject }: BookifyCaseStudyProps
           </div>
 
           {/* Wide Panoramic AOV Cross-Sell Bridge */}
-          <div className="rounded-2xl border border-white/[0.11] bg-[#121316] p-3 sm:p-5 space-y-4">
+          <div className="rounded-2xl border border-white/[0.11] bg-[#121316] p-4 sm:p-5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
               <div>
                 <h3 className="text-lg font-semibold text-[#f2f5f1]">
@@ -640,69 +656,29 @@ export function BookifyCaseStudy({ project, nextProject }: BookifyCaseStudyProps
       </section>
 
       {/* ====================================================================
-          ACT VI: PRODUCTION CONTACT SHEET & NEXT CASE CLOSER
+          ACT VI: EDITORIAL STORYTELLING FEED & NEXT CASE CLOSER
          ==================================================================== */}
       <section className="py-20 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           <div>
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
               <div>
                 <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#ff7235] mb-2">
                   Archive Contact Sheet
                 </p>
                 <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#f2f5f1]">
-                  Complete production screen reel
+                  Editorial showcase feed
                 </h2>
               </div>
               <span className="text-xs font-mono text-[#adb3b7]">
-                Click any frame to open fullscreen lightbox
+                Click any screen to open fullscreen lightbox
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {BOOKIFY_GALLERY_SCREENS.map((item, idx) => {
-                const isWide = item.width / item.height > 2.2;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setLightboxIdx(idx)}
-                    className={`group text-left rounded-2xl border border-white/[0.09] hover:border-[#ff7235]/45 bg-[#121316] p-3 transition-colors ${
-                      isWide ? "md:col-span-2" : ""
-                    }`}
-                  >
-                    <div
-                      className="w-full rounded-xl overflow-hidden bg-white"
-                      style={{ aspectRatio: `${item.width} / ${item.height}` }}
-                    >
-                      <Image
-                        src={item.src}
-                        alt={item.title}
-                        width={item.width}
-                        height={item.height}
-                        unoptimized
-                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
-                      />
-                    </div>
-                    <div className="flex items-start justify-between gap-4 pt-3.5 px-1">
-                      <div>
-                        <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#ff7235]">
-                          {item.category}
-                        </span>
-                        <h3 className="text-base font-semibold text-[#f2f5f1] mt-0.5">
-                          {item.title}
-                        </h3>
-                        <p className="text-xs text-[#adb3b7] mt-1">{item.caption}</p>
-                      </div>
-                      <Maximize2
-                        className="w-4 h-4 text-[#adb3b7] group-hover:text-[#ff7235] shrink-0 mt-1 transition-colors"
-                        aria-hidden="true"
-                      />
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
+            <BookifyEditorialFeed
+              heroVideo={project.heroVideo}
+              onOpenLightbox={(idx) => setLightboxIdx(idx)}
+            />
           </div>
 
           {/* Editorial Next Case Transition */}

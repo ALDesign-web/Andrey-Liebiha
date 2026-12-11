@@ -14,7 +14,9 @@
     "remotion:render": "remotion render src/remotion/index.ts BookifyCaseStudy out/bookify-reel.mp4",
     "remotion:still": "remotion still src/remotion/index.ts BookifyCaseStudy out/still.png",
     "remotion:render:kinetix": "remotion render src/remotion/index.ts KinetixShowcase public/projects/kinetix/kinetix-showcase.mp4 --codec=h264 --crf=21 --pixel-format=yuv420p",
-    "remotion:still:kinetix": "remotion still src/remotion/index.ts KinetixShowcase public/projects/kinetix/kinetix-showcase-poster.png --frame=230"
+    "remotion:still:kinetix": "remotion still src/remotion/index.ts KinetixShowcase public/projects/kinetix/kinetix-showcase-poster.png --frame=230",
+    "remotion:render:bookify": "remotion render src/remotion/index.ts BookifyShowcase public/projects/bookify/bookify-showcase.mp4 --codec=h264 --crf=24 --pixel-format=yuv420p",
+    "remotion:still:bookify": "remotion still src/remotion/index.ts BookifyShowcase public/projects/bookify/bookify-showcase-poster.png --frame=128"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

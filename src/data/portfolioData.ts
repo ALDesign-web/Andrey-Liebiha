@@ -239,6 +239,13 @@ export const PROJECTS_DATA: ProjectItem[] = [
     category: "ecommerce-cro",
     categoryLabel: "Brand Evolution & E-Commerce CRO",
     imageSrc: "/projects/bookify/crop_product_detail.webp",
+    heroVideo: {
+      src: "/projects/bookify/bookify-showcase.mp4",
+      poster: "/projects/bookify/bookify-showcase-poster.png",
+      title: "Bookify Platform · Interactive Product Reel",
+      caption:
+        "1080p 60fps Figma-grounded UI reel built in Remotion: editorial storefront, interactive megamenu, Atlas Maior spread gallery, and 45s 3-field express checkout.",
+    },
     screens: [
       {
         src: "/projects/bookify/crop_catalog_browser.webp",
