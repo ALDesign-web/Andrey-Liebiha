@@ -952,11 +952,11 @@ export function ExpeditionMahjongStory({
                   </h2>
                 </div>
 
-                {/* Sliding Pill Switchboard */}
+                {/* Segmented Pill Switchboard (Safari-safe flex row without wrap/layoutId repaint glitches) */}
                 <div
                   role="tablist"
                   aria-label="Inspect monetization states"
-                  className="inline-flex flex-wrap p-1 rounded-2xl sm:rounded-full bg-[#08090a]/90 border border-white/12 gap-1"
+                  className="flex flex-col sm:flex-row sm:w-fit max-w-full p-1 rounded-2xl sm:rounded-[26px] bg-[#08090a] border border-white/12 gap-1 isolate"
                 >
                   {MONETIZATION_MODES.map((mode) => {
                     const selected = mode.id === activeMonetizationId;
@@ -970,22 +970,13 @@ export function ExpeditionMahjongStory({
                           playTactileSound(mode.id === "vip" ? "stone" : "ivory", soundEnabled);
                           setActiveMonetizationId(mode.id);
                         }}
-                        className="relative px-4 py-2.5 rounded-xl sm:rounded-full text-xs font-mono transition-colors min-h-[42px]"
+                        className={`tm-press relative flex-none whitespace-nowrap px-3.5 py-2.5 rounded-xl sm:rounded-[22px] text-[11px] xl:text-xs font-mono font-semibold transition-colors duration-200 min-h-[42px] cursor-pointer ${
+                          selected
+                            ? "bg-[#ff7235] text-[#08090a] shadow-[0_6px_18px_rgba(255,114,53,0.32)]"
+                            : "bg-transparent text-[#c4cacd] hover:text-white hover:bg-white/[0.06]"
+                        }`}
                       >
-                        {selected && (
-                          <motion.span
-                            layoutId="monetizationPill"
-                            transition={shouldReduceMotion ? { duration: 0.01 } : SPRING_SMOOTH}
-                            className="absolute inset-0 rounded-xl sm:rounded-full bg-[#ff7235]"
-                          />
-                        )}
-                        <span
-                          className={`relative z-10 font-semibold ${
-                            selected ? "text-[#08090a]" : "text-[#c4cacd] hover:text-white"
-                          }`}
-                        >
-                          {mode.tabLabel}
-                        </span>
+                        {mode.tabLabel}
                       </button>
                     );
                   })}

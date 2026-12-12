@@ -2,7 +2,15 @@
 
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence, useDragControls, useReducedMotion, type PanInfo } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  animate,
+  useDragControls,
+  useMotionValue,
+  useReducedMotion,
+  type PanInfo,
+} from "framer-motion";
 import { Check, ChevronUp, Lock, Minus, Plus, RotateCcw, Sparkles, X } from "lucide-react";
 import { playTactileSound } from "@/lib/tactileAudio";
 import { IPhoneProFrame, type DynamicIslandState } from "./IPhoneProFrame";
@@ -108,6 +116,7 @@ function simulateSpringCurve(stiffness: number, damping: number, mass: number) {
 export function ExpressSheetLab() {
   const shouldReduceMotion = useReducedMotion();
   const dragControls = useDragControls();
+  const sheetY = useMotionValue(0);
   const timerRef = useRef<number | null>(null);
 
   const [detent, setDetent] = useState<SheetDetent>("half");
@@ -158,7 +167,24 @@ export function ExpressSheetLab() {
         ? `Paid ₴${totalPrice.toLocaleString("en-US")}`
         : undefined;
 
+  const snapSheetToRest = (velocity?: number) => {
+    if (shouldReduceMotion) {
+      sheetY.set(0);
+      return;
+    }
+    animate(sheetY, 0, {
+      type: "spring",
+      stiffness,
+      damping,
+      mass,
+      ...(typeof velocity === "number" ? { velocity } : {}),
+    });
+  };
+
   const selectDetent = (next: SheetDetent) => {
+    if (next !== "closed" && detent !== "closed") {
+      snapSheetToRest();
+    }
     setDetent(next);
     setDragYTelemetry(0);
     playTactileSound(next === "closed" ? "toggle-off" : "ivory");
@@ -184,18 +210,28 @@ export function ExpressSheetLab() {
     if (detent === "expanded") {
       if (info.offset.y > 165 || info.velocity.y > 680) {
         selectDetent("closed");
-      } else if (info.offset.y > 48 || info.velocity.y > 240) {
-        selectDetent("half");
+        return;
       }
+      if (info.offset.y > 48 || info.velocity.y > 240) {
+        setDetent("half");
+        playTactileSound("ivory");
+      }
+      snapSheetToRest(info.velocity.y);
       return;
     }
 
     if (detent === "half") {
       if (info.offset.y < -36 || info.velocity.y < -260) {
-        selectDetent("expanded");
-      } else if (info.offset.y > 68 || info.velocity.y > 280) {
-        selectDetent("closed");
+        setDetent("expanded");
+        playTactileSound("ivory");
+        snapSheetToRest(info.velocity.y);
+        return;
       }
+      if (info.offset.y > 68 || info.velocity.y > 280) {
+        selectDetent("closed");
+        return;
+      }
+      snapSheetToRest(info.velocity.y);
     }
   };
 
@@ -216,6 +252,18 @@ export function ExpressSheetLab() {
 
   const handleReset = () => {
     if (timerRef.current) window.clearTimeout(timerRef.current);
+    if (detent !== "closed") {
+      if (shouldReduceMotion) {
+        sheetY.set(0);
+      } else {
+        animate(sheetY, 0, {
+          type: "spring",
+          stiffness: 420,
+          damping: 34,
+          mass: 1,
+        });
+      }
+    }
     setOrderStage("idle");
     setDetent("half");
     setPresetId("snappy");
@@ -353,7 +401,7 @@ export function ExpressSheetLab() {
               )}
             </AnimatePresence>
 
-            {/* Multi-Detent Draggable Sheet (Flush to Bottom OLED Edge Behind Home Indicator) */}
+            {/* Multi-Detent Draggable Sheet (Flush to Bottom OLED Edge with Rubber-Band Skirt) */}
             <AnimatePresence>
               {detent !== "closed" && (
                 <motion.div
@@ -361,19 +409,21 @@ export function ExpressSheetLab() {
                   drag={shouldReduceMotion ? false : "y"}
                   dragControls={dragControls}
                   dragListener={false}
-                  dragConstraints={{ top: detent === "expanded" ? -18 : -160, bottom: 260 }}
-                  dragElastic={0.14}
+                  dragMomentum={false}
+                  dragConstraints={{ top: detent === "expanded" ? -24 : -72, bottom: 260 }}
+                  dragElastic={0.12}
                   onDrag={handleDrag}
                   onDragEnd={handleDragEnd}
-                  initial={shouldReduceMotion ? { opacity: 1 } : { y: "100%" }}
+                  style={shouldReduceMotion ? undefined : { y: sheetY }}
+                  initial={shouldReduceMotion ? { opacity: 1 } : { y: 520 }}
                   animate={shouldReduceMotion ? { opacity: 1 } : { y: 0 }}
-                  exit={shouldReduceMotion ? { opacity: 0 } : { y: "100%" }}
+                  exit={shouldReduceMotion ? { opacity: 0 } : { y: 520 }}
                   transition={
                     shouldReduceMotion
                       ? { duration: 0.01 }
                       : { type: "spring", stiffness, damping, mass }
                   }
-                  className="absolute inset-x-0 bottom-0 z-20 rounded-t-[28px] bg-[#161922] border-t border-white/[0.16] px-4 pb-7 shadow-[0_-22px_50px_rgba(0,0,0,0.82)] flex flex-col"
+                  className="absolute inset-x-0 bottom-0 -mb-[96px] z-20 rounded-t-[28px] bg-[#161922] border-t border-white/[0.16] px-4 pb-[124px] shadow-[0_-22px_50px_rgba(0,0,0,0.82)] flex flex-col"
                 >
                   {/* Drag Handle + Header */}
                   <div
@@ -405,7 +455,7 @@ export function ExpressSheetLab() {
                             }`}
                             aria-hidden="true"
                           />
-                          {detent === "half" ? "Full" : "Half"}
+                          {detent === "half" ? "Expand" : "Compact"}
                         </button>
                       </div>
                       <button
