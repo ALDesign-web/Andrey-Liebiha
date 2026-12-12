@@ -142,7 +142,7 @@ export function StudioMonitorMockup({
                   loop
                   playsInline
                   preload="metadata"
-                  aria-label={video.title ?? "Bookify interactive product reel inside desktop display"}
+                  aria-label={video.title ?? "Interactive product reel inside desktop display"}
                   onPlay={() => setIsPlaying(true)}
                   onPause={() => setIsPlaying(false)}
                   className="w-full h-full object-cover block"

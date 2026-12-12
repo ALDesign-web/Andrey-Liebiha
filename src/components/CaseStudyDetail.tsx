@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { ProjectItem } from "@/types/portfolio";
 import { CaseStudyHeroVideo } from "@/components/CaseStudyHeroVideo";
+import { KinetixEditorialFeed } from "@/components/kinetix/KinetixEditorialFeed";
 
 interface CaseStudyDetailProps {
   project: ProjectItem;
@@ -201,7 +202,13 @@ export function CaseStudyDetail({ project, nextProject }: CaseStudyDetailProps) 
           <h2 className="text-xs font-mono uppercase tracking-widest text-[#ff7235] mb-6">
             Key Product & UX Decisions
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div
+            className={
+              project.processSteps.length === 2
+                ? "grid grid-cols-1 md:grid-cols-2 gap-6"
+                : "grid grid-cols-1 md:grid-cols-3 gap-6"
+            }
+          >
             {project.processSteps.map((step) => (
               <div
                 key={step.title}
@@ -282,7 +289,7 @@ export function CaseStudyDetail({ project, nextProject }: CaseStudyDetailProps) 
           </section>
         )}
 
-        {/* Screen Showcase Grid (Portrait-native for Mobile vs Landscape for Commerce/SaaS) */}
+        {/* Screen Showcase: Bespoke Editorial Feed for Kinetix vs Grid for Other Case Studies */}
         <section className="py-14 border-b border-white/[0.08]">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
@@ -290,11 +297,13 @@ export function CaseStudyDetail({ project, nextProject }: CaseStudyDetailProps) 
                 Interface Walkthrough
               </span>
               <h2 className="text-2xl sm:text-3xl font-semibold text-[#f2f5f1] mt-2">
-                {mockupItems.length > 0
-                  ? `Flat Portrait UI Screens (${screenItems.length})`
-                  : hasPortraitScreens
-                    ? "Shipped Mobile Screens"
-                    : "Key Interface Surfaces"}
+                {project.slug === "kinetix-ai"
+                  ? "Editorial showcase feed"
+                  : mockupItems.length > 0
+                    ? `Flat Portrait UI Screens (${screenItems.length})`
+                    : hasPortraitScreens
+                      ? "Shipped Mobile Screens"
+                      : "Key Interface Surfaces"}
               </h2>
             </div>
             <p className="text-xs font-mono text-[#adb3b7]">
@@ -302,65 +311,73 @@ export function CaseStudyDetail({ project, nextProject }: CaseStudyDetailProps) 
             </p>
           </div>
 
-          <div
-            className={
-              hasPortraitScreens
-                ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
-                : "grid grid-cols-1 lg:grid-cols-2 gap-6"
-            }
-          >
-            {screenItems.map((screen, idx) => (
-              <figure
-                key={screen.src}
-                className="rounded-2xl bg-[#121316] border border-white/[0.08] overflow-hidden flex flex-col"
-              >
-                <button
-                  type="button"
-                  onClick={() => setLightboxIndex(mockupItems.length + idx)}
-                  className={`relative w-full bg-[#08090a] group overflow-hidden text-left focus-visible:outline-none ${
-                    screen.orientation === "portrait"
-                      ? "aspect-[9/19.2] max-h-[480px] sm:max-h-[520px] mx-auto"
-                      : "aspect-[16/11]"
-                  }`}
-                  aria-label={`Inspect ${screen.title} full screen`}
+          {project.slug === "kinetix-ai" ? (
+            <KinetixEditorialFeed
+              heroVideo={project.heroVideo}
+              screens={screenItems}
+              onOpenLightbox={(idx) => setLightboxIndex(mockupItems.length + idx)}
+            />
+          ) : (
+            <div
+              className={
+                hasPortraitScreens
+                  ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+                  : "grid grid-cols-1 lg:grid-cols-2 gap-6"
+              }
+            >
+              {screenItems.map((screen, idx) => (
+                <figure
+                  key={screen.src}
+                  className="rounded-2xl bg-[#121316] border border-white/[0.08] overflow-hidden flex flex-col"
                 >
-                  <Image
-                    src={screen.src}
-                    alt={screen.title}
-                    fill
-                    sizes={
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIndex(mockupItems.length + idx)}
+                    className={`relative w-full bg-[#08090a] group overflow-hidden text-left focus-visible:outline-none ${
                       screen.orientation === "portrait"
-                        ? "(max-width: 640px) 86vw, (max-width: 1024px) 44vw, 280px"
-                        : "(max-width: 1024px) 92vw, 600px"
-                    }
-                    className={
-                      screen.orientation === "portrait"
-                        ? "object-contain p-2.5 sm:p-3 rounded-[26px] group-hover:scale-[1.02] transition-transform duration-300"
-                        : "object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
-                    }
-                  />
-                  <span className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-[#08090a]/85 border border-white/15 flex items-center justify-center text-[#f2f5f1] opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
-                    <Maximize2 className="w-4 h-4" aria-hidden="true" />
-                  </span>
-                </button>
-                <figcaption className="p-4 sm:p-5 border-t border-white/[0.06] flex-1 flex flex-col justify-between gap-2">
-                  <div>
-                    {screen.tag && (
-                      <span className="text-[11px] font-mono text-[#ff8547] block mb-1">
-                        {screen.tag}
-                      </span>
-                    )}
-                    <h3 className="text-sm sm:text-base font-semibold text-[#f2f5f1]">
-                      {screen.title}
-                    </h3>
-                  </div>
-                  <p className="text-xs sm:text-sm text-[#adb3b7] leading-relaxed">
-                    {screen.caption}
-                  </p>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+                        ? "aspect-[9/19.2] max-h-[480px] sm:max-h-[520px] mx-auto"
+                        : "aspect-[16/11]"
+                    }`}
+                    aria-label={`Inspect ${screen.title} full screen`}
+                  >
+                    <Image
+                      src={screen.src}
+                      alt={screen.title}
+                      fill
+                      sizes={
+                        screen.orientation === "portrait"
+                          ? "(max-width: 640px) 86vw, (max-width: 1024px) 44vw, 280px"
+                          : "(max-width: 1024px) 92vw, 600px"
+                      }
+                      className={
+                        screen.orientation === "portrait"
+                          ? "object-contain p-2.5 sm:p-3 rounded-[26px] group-hover:scale-[1.02] transition-transform duration-300"
+                          : "object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                      }
+                    />
+                    <span className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-[#08090a]/85 border border-white/15 flex items-center justify-center text-[#f2f5f1] opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                      <Maximize2 className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                  </button>
+                  <figcaption className="p-4 sm:p-5 border-t border-white/[0.06] flex-1 flex flex-col justify-between gap-2">
+                    <div>
+                      {screen.tag && (
+                        <span className="text-[11px] font-mono text-[#ff8547] block mb-1">
+                          {screen.tag}
+                        </span>
+                      )}
+                      <h3 className="text-sm sm:text-base font-semibold text-[#f2f5f1]">
+                        {screen.title}
+                      </h3>
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#adb3b7] leading-relaxed">
+                      {screen.caption}
+                    </p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
         </section>
 
         {/* Product Case Study Presentation Slides (16:9 Boards) */}
