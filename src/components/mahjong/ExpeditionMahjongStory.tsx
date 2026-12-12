@@ -104,7 +104,6 @@ export function ExpeditionMahjongStory({
 
   // Act II: Interactive Hotspots
   const [activeHotspotId, setActiveHotspotId] = useState<string>(HOME_HOTSPOTS[2].id);
-  const [homeViewMode, setHomeViewMode] = useState<"3d" | "flat">("3d");
   const activeHotspot =
     HOME_HOTSPOTS.find((h) => h.id === activeHotspotId) ?? HOME_HOTSPOTS[0];
 
@@ -580,66 +579,9 @@ export function ExpeditionMahjongStory({
 
             {/* Right Column: Interactive Hotspot Phone Viewport */}
             <div className="lg:col-span-6 flex flex-col items-center">
-              {/* Toggle between 3D Mockup & Flat UI */}
-              <div className="inline-flex p-1 rounded-full bg-[#12141a] border border-white/12 mb-5 gap-1">
-                {[
-                  { id: "3d", label: "3D Mockup" },
-                  { id: "flat", label: "Flat UI Spec" },
-                ].map((opt) => {
-                  const selected = homeViewMode === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => {
-                        playTactileSound("ivory", soundEnabled);
-                        setHomeViewMode(opt.id as "3d" | "flat");
-                      }}
-                      className="relative px-4 py-1.5 rounded-full text-xs font-mono min-h-[36px]"
-                    >
-                      {selected && (
-                        <motion.span
-                          layoutId="homeSpecToggle"
-                          transition={shouldReduceMotion ? { duration: 0.01 } : SPRING_SMOOTH}
-                          className="absolute inset-0 rounded-full bg-[#ff7235]"
-                        />
-                      )}
-                      <span
-                        className={`relative z-10 font-medium ${
-                          selected ? "text-[#08090a]" : "text-[#c4cacd]"
-                        }`}
-                      >
-                        {opt.label}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
               <Interactive3DPhone
-                src={
-                  homeViewMode === "3d"
-                    ? "/projects/mahjong/mockups/01_home_hub_front.webp"
-                    : undefined
-                }
-                alt={
-                  homeViewMode === "3d"
-                    ? "Expedition Mahjong interactive home hub 3D mockup"
-                    : undefined
-                }
-                customVisual={
-                  homeViewMode === "flat" ? (
-                    <div className="relative w-[90%] h-full rounded-[38px] overflow-hidden border-[3px] border-white/18 bg-[#08090a] shadow-2xl">
-                      <Image
-                        src="/projects/mahjong/screens/01_home_hub.webp"
-                        alt="Expedition Mahjong flat home hub UI screen"
-                        fill
-                        sizes="300px"
-                        className="object-cover"
-                      />
-                    </div>
-                  ) : undefined
-                }
+                src="/projects/mahjong/mockups/01_home_hub_front.webp"
+                alt="Expedition Mahjong interactive home hub 3D mockup"
                 floatingLayer={
                   <>
                     {/* Pulsing Hotspot Dots directly mapped in Z-depth over UI elements */}

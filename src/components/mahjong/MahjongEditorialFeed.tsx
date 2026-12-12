@@ -78,11 +78,11 @@ function PortraitDeviceButton({
             fill
             sizes="220px"
             unoptimized
-            className="object-contain drop-shadow-[0_24px_40px_rgba(12,14,18,0.42)]"
+            className="object-contain block"
           />
         </div>
       ) : (
-        <div className="isolate [transform:translateZ(0)] relative w-full aspect-[900/1956] rounded-[26px] overflow-hidden bg-[#0A0C0F] border border-white/[0.15] shadow-[0_24px_56px_-16px_rgba(0,0,0,0.75)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5">
+        <div className="isolate [transform:translateZ(0)] relative w-full aspect-[900/1956] rounded-[26px] overflow-hidden bg-[#0A0C0F] border border-white/[0.15] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5">
           <Image
             src={src}
             alt={alt}
@@ -175,10 +175,6 @@ export function MahjongEditorialFeed({
 
         {/* Sculptural 3-iPhone Studio Stage */}
         <div className="relative mx-auto max-w-[820px] pt-2 pb-4">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-10 bottom-4 h-20 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(20,23,24,0.16)_0%,transparent_72%)] blur-xl"
-          />
           <div className="relative z-10 grid grid-cols-3 gap-3 sm:gap-8 items-end justify-items-center">
             <PortraitDeviceButton
               src="/projects/mahjong/mockups/01_home_hub_upright.webp"
@@ -548,10 +544,10 @@ export function MahjongEditorialFeed({
           </div>
         </div>
 
-        {/* Bottom Row: Curated 4K Presentation Deck Boards + Quick Lightbox Access */}
+        {/* Bottom Row: Direct 4K Presentation Deck Lightbox Trigger */}
         {slideItems.length > 0 && (
-          <div className="pt-10 border-t border-black/[0.08] space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="pt-10 border-t border-black/[0.08]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#686D6B] mb-1.5">
                   4K Presentation Deck
@@ -563,99 +559,62 @@ export function MahjongEditorialFeed({
               <button
                 type="button"
                 onClick={() => onOpenLightbox(slideOffset, 0)}
-                className="tm-press min-h-[40px] px-4 py-2 rounded-full bg-[#141718] hover:bg-[#262B2D] text-[#F2F5F1] text-xs font-mono inline-flex items-center gap-2 self-start sm:self-auto transition-colors cursor-pointer"
+                className="tm-press min-h-[44px] px-5 py-2.5 rounded-full bg-[#141718] hover:bg-[#262B2D] text-[#F2F5F1] text-xs font-mono inline-flex items-center gap-2 self-start sm:self-auto shrink-0 transition-colors cursor-pointer"
               >
                 <Maximize2 className="w-3.5 h-3.5 text-[#ff7235]" aria-hidden="true" />
-                Browse all {slideItems.length} slides in lightbox
+                Browse all {slideItems.length} slides
               </button>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {[
-                { slideIdx: 1, label: "Slide 02 · Spatial Map & Core Gameplay" },
-                { slideIdx: 4, label: "Slide 05 · Win Loops & Streak Protection" },
-              ].map(({ slideIdx, label }) => {
-                const slide = slideItems[slideIdx];
-                if (!slide) return null;
-                return (
-                  <button
-                    key={slide.src}
-                    type="button"
-                    onClick={() => onOpenLightbox(slideOffset, slideIdx)}
-                    aria-label={`Inspect ${slide.title} fullscreen`}
-                    className="group isolate [transform:translateZ(0)] block w-full text-left rounded-2xl overflow-hidden bg-[#0A0C0F] border border-black/[0.09] shadow-[0_20px_48px_-20px_rgba(20,23,24,0.22)] cursor-pointer"
-                  >
-                    <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#0A0C0F]">
-                      <Image
-                        src={slide.src}
-                        alt={slide.title}
-                        width={1600}
-                        height={900}
-                        unoptimized
-                        className="w-full h-full object-cover block transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.018]"
-                      />
-                    </div>
-                    <div className="flex items-center justify-between gap-3 px-4 py-3 bg-white border-t border-black/[0.06] text-xs">
-                      <span className="font-mono text-[#4A4F4D] truncate">{label}</span>
-                      <Maximize2
-                        className="w-3.5 h-3.5 text-[#686D6B] group-hover:text-[#141718] shrink-0 transition-colors"
-                        aria-hidden="true"
-                      />
-                    </div>
-                  </button>
-                );
-              })}
             </div>
           </div>
         )}
       </div>
 
       {/* ====================================================================
-          PLATE 5: 50/50 SPLIT CLOSER (CHARCOAL PRINCIPLES + 8 PBR TILES)
+          PLATE 5: 50/50 SPLIT CLOSER (LIGHT PRINCIPLES + DARK FRAMELESS TILES)
          ==================================================================== */}
-      <div className="grid grid-cols-1 lg:grid-cols-2">
-        {/* Left Half: Deep Charcoal Mobile Craft Principles */}
-        <div className="bg-[#131618] text-[#F2F5F1] px-6 sm:px-10 lg:px-12 py-12 sm:py-16 flex flex-col justify-center gap-10">
+      <div className="grid grid-cols-1 lg:grid-cols-2 border-t border-black/[0.08]">
+        {/* Left Half: Warm Parchment Mobile Craft Principles */}
+        <div className="bg-[#EAE9E5] text-[#141718] px-6 sm:px-10 lg:px-12 py-12 sm:py-16 flex flex-col justify-center gap-10">
           <div>
             <div className="flex items-center justify-between gap-4 mb-8">
-              <span className="text-sm font-semibold tracking-[0.06em] uppercase text-[#F2F5F1]">
+              <span className="text-sm font-semibold tracking-[0.06em] uppercase text-[#141718]">
                 Expedition Mahjong
               </span>
-              <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8E9592]">
+              <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#646967]">
                 Design Principles
               </span>
             </div>
 
-            <h3 className="text-3xl sm:text-4xl font-medium tracking-[-0.03em] leading-[1.1] text-[#F2F5F1] max-w-md">
+            <h3 className="text-3xl sm:text-4xl font-medium tracking-[-0.03em] leading-[1.1] text-[#141718] max-w-md">
               Physical craft meets mobile ergonomics
             </h3>
-            <p className="text-sm text-[#ADB4B1] leading-relaxed mt-3 max-w-md">
+            <p className="text-sm text-[#4E5351] leading-relaxed mt-3 max-w-md">
               Three production rules carried tactile stone materiality across 43+ shipped
               iOS and Android screens.
             </p>
           </div>
 
-          <ul className="divide-y divide-white/[0.1] border-y border-white/[0.1]">
+          <ul className="divide-y divide-black/[0.1] border-y border-black/[0.1]">
             {MAHJONG_PRINCIPLES.map((principle) => (
               <li
                 key={principle.index}
                 className="py-4 sm:py-5 flex items-start justify-between gap-4"
               >
                 <div className="flex items-baseline gap-4">
-                  <span className="text-xs font-mono text-[#7E8582] tabular-nums shrink-0">
+                  <span className="text-xs font-mono text-[#686D6B] tabular-nums shrink-0">
                     {principle.index}
                   </span>
                   <div>
-                    <p className="text-sm sm:text-base font-medium text-[#F2F5F1]">
+                    <p className="text-sm sm:text-base font-medium text-[#141718]">
                       {principle.title}
                     </p>
-                    <p className="text-xs sm:text-sm text-[#A5ACA9] mt-0.5">
+                    <p className="text-xs sm:text-sm text-[#525755] mt-0.5">
                       {principle.note}
                     </p>
                   </div>
                 </div>
                 <ArrowRight
-                  className="w-4 h-4 text-[#7E8582] shrink-0 mt-1"
+                  className="w-4 h-4 text-[#686D6B] shrink-0 mt-1"
                   aria-hidden="true"
                 />
               </li>
@@ -663,31 +622,29 @@ export function MahjongEditorialFeed({
           </ul>
         </div>
 
-        {/* Right Half: Warm Parchment + Strict Aligned 4x2 PBR Tile Specimen Grid */}
-        <div className="bg-[#EAE9E5] text-[#141718] px-6 sm:px-10 lg:px-12 py-12 sm:py-16 flex flex-col justify-center gap-6">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4">
+        {/* Right Half: Deep Obsidian + Frameless 4x2 PBR Tile Specimen Grid */}
+        <div className="bg-[#131618] text-[#F2F5F1] px-6 sm:px-10 lg:px-12 py-12 sm:py-16 flex flex-col justify-center gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-6 sm:gap-x-5 sm:gap-y-7">
             {PBR_MATERIALS.map((mat) => (
-              <figure key={mat.id} className="flex flex-col">
-                <div className="isolate [transform:translateZ(0)] rounded-xl overflow-hidden bg-[#121418] border border-black/[0.08] shadow-[0_14px_30px_-14px_rgba(14,16,20,0.36)] aspect-[3/4] p-2.5 flex items-center justify-center">
-                  <div className="relative w-full h-full">
-                    <Image
-                      src={mat.tileSrc}
-                      alt={mat.tileAlt}
-                      fill
-                      sizes="140px"
-                      unoptimized
-                      className="object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.65)]"
-                    />
-                  </div>
+              <figure key={mat.id} className="flex flex-col items-center text-center">
+                <div className="relative w-full aspect-[3/4]">
+                  <Image
+                    src={mat.tileSrc}
+                    alt={mat.tileAlt}
+                    fill
+                    sizes="150px"
+                    unoptimized
+                    className="object-contain block"
+                  />
                 </div>
-                <figcaption className="text-[11px] font-mono text-[#4A4F4D] mt-2 truncate">
+                <figcaption className="text-[11px] font-mono text-[#AEB5B2] mt-2.5 truncate max-w-full">
                   {mat.name}
                 </figcaption>
               </figure>
             ))}
           </div>
 
-          <div className="pt-4 border-t border-black/[0.08] flex items-center justify-between text-[11px] font-mono text-[#5C615F]">
+          <div className="pt-4 border-t border-white/[0.1] flex items-center justify-between text-[11px] font-mono text-[#8E9592]">
             <span>8 Shipped PBR Material Suites</span>
             <span>Unity Mobile Ready</span>
           </div>
