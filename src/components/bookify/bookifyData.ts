@@ -34,8 +34,21 @@ export interface PdpTabScreen {
   highlightPoints: string[];
 }
 
+export type ArchivalPlateId = "frontispiece" | "cover" | "america";
+
+export interface ArchivalPlate {
+  id: ArchivalPlateId;
+  label: string;
+  meta: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface ArchivalHotspot {
   id: string;
+  plateId: ArchivalPlateId;
   label: string;
   xPercent: number;
   yPercent: number;
@@ -215,27 +228,60 @@ export const PDP_TABS: PdpTabScreen[] = [
   },
 ];
 
+export const ARCHIVAL_PLATES: ArchivalPlate[] = [
+  {
+    id: "frontispiece",
+    label: "Baroque Title Spread",
+    meta: "1640 x 1171",
+    src: "/projects/bookify/loupe/atlas-frontispiece.webp",
+    alt: "Open double-page folio spread of Joan Blaeu Atlas Maior of 1665 showing baroque frontispiece engraving and title page",
+    width: 1640,
+    height: 1171,
+  },
+  {
+    id: "cover",
+    label: "Cover & Compass Map",
+    meta: "1133 x 1595",
+    src: "/projects/bookify/loupe/atlas-cover.webp",
+    alt: "High-resolution hardcover plate of Joan Blaeu Atlas Maior of 1665 with compass rose and hand-colored coastal cartography",
+    width: 1133,
+    height: 1595,
+  },
+  {
+    id: "america",
+    label: "America Collector Plate",
+    meta: "1200 x 850",
+    src: "/projects/bookify/loupe/atlas-america.webp",
+    alt: "Open collector spread of Atlas Maior Volume XI America featuring copperplate engraving and trilingual editorial columns",
+    width: 1200,
+    height: 850,
+  },
+];
+
 export const ARCHIVAL_HOTSPOTS: ArchivalHotspot[] = [
   {
-    id: "compass",
-    label: "Compass Rose Engraving",
-    xPercent: 59,
-    yPercent: 52,
-    note: "Inspecting razor-sharp rhumb lines and copperplate hand-coloring proves print mastery prior to purchase.",
+    id: "frontispiece-engraving",
+    plateId: "frontispiece",
+    label: "Frontispiece Engraving",
+    xPercent: 25,
+    yPercent: 40,
+    note: "Native 1640px master reveals hand-colored copperplate shading, baroque lettering, and center folio spine depth.",
   },
   {
-    id: "typography",
-    label: "Title Plate Serif",
-    xPercent: 60,
-    yPercent: 20,
-    note: "Museum reproduction detail lets collectors read Latin and Baroque subtitle hairlines at native resolution.",
+    id: "compass-cartography",
+    plateId: "cover",
+    label: "Compass Rose & Coast",
+    xPercent: 48,
+    yPercent: 48,
+    note: "Inspecting razor-sharp rhumb lines and 1665 Portuguese coastal names at 1:1 pixel fidelity proves print mastery.",
   },
   {
-    id: "spread",
-    label: "Open Folio Binding",
-    xPercent: 14,
-    yPercent: 66,
-    note: "Multi-spread thumbnail photography communicates 512-page spine depth and paper weight.",
+    id: "trilingual-columns",
+    plateId: "america",
+    label: "Trilingual Typesetting",
+    xPercent: 72,
+    yPercent: 46,
+    note: "English, French, and German editorial columns stay legible down to the engraved caption rules.",
   },
 ];
 

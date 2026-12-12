@@ -450,7 +450,7 @@ export function BookifyCaseStudy({ project, nextProject }: BookifyCaseStudyProps
           ACT IV: COLLECTOR PRINT LOUPE & PHYSICAL CERTAINTY
          ==================================================================== */}
       <section className="py-20 sm:py-28 border-b border-white/[0.08]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left 7 cols: Interactive Optical Magnifier */}
           <div className="lg:col-span-7">
             <ArchivalPrintLoupe />
@@ -464,22 +464,24 @@ export function BookifyCaseStudy({ project, nextProject }: BookifyCaseStudyProps
             transition={shouldReduceMotion ? { duration: 0.01 } : SPRING_SNAPPY}
             className="lg:col-span-5 space-y-6"
           >
-            <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#ff7235]">
-              High-Ticket Buyer Confidence
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.1] text-[#f2f5f1]">
-              Replicating physical paper weight on a glass screen
-            </h2>
+            <div className="space-y-3">
+              <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#ff7235]">
+                High-Ticket Buyer Confidence
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.1] text-[#f2f5f1]">
+                Replicating physical paper weight on a glass screen
+              </h2>
+            </div>
             <p className="text-sm sm:text-base text-[#adb3b7] leading-relaxed">
               Collectors spending $260 on Joan Blaeu&apos;s Atlas Maior want proof of paper stock,
-              binding thickness, and engraving sharpness before committing. High-res spread previews
-              and explicit physical dimensions replaced pre-purchase support tickets.
+              binding thickness, and engraving sharpness before committing. Native high-resolution
+              spreads and explicit physical dimensions replaced pre-purchase support tickets.
             </p>
 
             {/* Clean Hairline Ledger */}
-            <dl className="pt-2 border-t border-white/[0.1] divide-y divide-white/[0.07]">
+            <dl className="pt-1 border-y border-white/[0.1] divide-y divide-white/[0.07]">
               {COLLECTOR_SPECS.map((spec) => (
-                <div key={spec.label} className="py-3 flex items-baseline justify-between gap-4">
+                <div key={spec.label} className="py-3.5 flex items-baseline justify-between gap-4">
                   <dt className="text-xs font-mono text-[#adb3b7]">{spec.label}</dt>
                   <dd className="text-sm font-medium text-[#f2f5f1] text-right">{spec.value}</dd>
                 </div>
