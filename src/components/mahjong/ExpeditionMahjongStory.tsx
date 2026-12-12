@@ -19,7 +19,6 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  Maximize2,
   X,
   CheckCircle2,
   Volume2,
@@ -40,6 +39,7 @@ import {
 } from "./mahjongStoryData";
 import { StickyGameplayStage, SensoryAndFunnelLab } from "./GameplaySimulator";
 import { Interactive3DPhone } from "./Interactive3DPhone";
+import { MahjongEditorialFeed } from "./MahjongEditorialFeed";
 
 const SPRING_SNAPPY = { type: "spring" as const, stiffness: 400, damping: 30, mass: 1 };
 const SPRING_SMOOTH = { type: "spring" as const, stiffness: 200, damping: 24, mass: 1 };
@@ -147,27 +147,18 @@ export function ExpeditionMahjongStory({
   const activeMonetization =
     MONETIZATION_MODES.find((m) => m.id === activeMonetizationId) ?? MONETIZATION_MODES[0];
 
-  // Act VI: Vault Filmstrip + Lightbox
-  const [vaultTab, setVaultTab] = useState<"mockups" | "screens" | "slides">("mockups");
-  const filmstripRef = useRef<HTMLDivElement>(null);
+  // Act VI: Editorial Feed + Lightbox
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const mockupItems: ProjectScreen[] = project.mockups ?? [];
   const screenItems: ProjectScreen[] = project.screens;
   const slideItems: ProjectScreen[] = (project.slides ?? []).map((src, idx) => ({
     src,
-    title: `${project.title} — Presentation Slide ${String(idx + 1).padStart(2, "0")}`,
+    title: `${project.title} · Presentation Slide ${String(idx + 1).padStart(2, "0")}`,
     caption: "4K widescreen product case study deck board with updated 3D device mockups.",
     orientation: "landscape",
     tag: `Slide ${String(idx + 1).padStart(2, "0")} / ${project.slides.length}`,
   }));
-
-  const currentVaultItems =
-    vaultTab === "mockups"
-      ? mockupItems
-      : vaultTab === "screens"
-        ? screenItems
-        : slideItems;
 
   const allLightboxItems = [...mockupItems, ...screenItems, ...slideItems];
 
@@ -196,14 +187,6 @@ export function ExpeditionMahjongStory({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [lightboxIndex, allLightboxItems.length]);
-
-  const scrollFilmstrip = (dir: -1 | 1) => {
-    if (!filmstripRef.current) return;
-    filmstripRef.current.scrollBy({
-      left: dir * 340,
-      behavior: shouldReduceMotion ? "auto" : "smooth",
-    });
-  };
 
   const activeLightboxItem =
     lightboxIndex !== null ? allLightboxItems[lightboxIndex] : null;
@@ -1086,168 +1069,34 @@ export function ExpeditionMahjongStory({
       </section>
 
       {/* =================================================================== */}
-      {/* ACT VI: PERSPECTIVE FILMSTRIP VAULT & NEXT CASE STUDY               */}
+      {/* ACT VI: EDITORIAL STORYTELLING FEED & NEXT CASE STUDY               */}
       {/* =================================================================== */}
       <section
         id="act-vault"
         className="py-20 sm:py-28 bg-[#0d0f13] border-b border-white/[0.06]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
             <div>
               <span className="text-xs font-mono uppercase tracking-widest text-[#ff8547] inline-flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5" aria-hidden="true" />
                 Complete Asset Archive
               </span>
-              <h2 className="text-2xl sm:text-4xl font-semibold text-[#f2f5f1] mt-2">
-                Inspect every mockup, flat screen &amp; deck slide.
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#f2f5f1] mt-2">
+                Editorial showcase feed
               </h2>
             </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <div
-                role="tablist"
-                aria-label="Filter asset archive"
-                className="inline-flex p-1 rounded-full bg-[#12141a] border border-white/12 gap-1"
-              >
-                {[
-                  { id: "mockups", label: `3D Mockups (${mockupItems.length})` },
-                  { id: "screens", label: `Flat UI (${screenItems.length})` },
-                  { id: "slides", label: `4K Deck (${slideItems.length})` },
-                ].map((tab) => {
-                  const selected = vaultTab === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      onClick={() => {
-                        playTactileSound("ivory", soundEnabled);
-                        setVaultTab(tab.id as "mockups" | "screens" | "slides");
-                        if (filmstripRef.current) filmstripRef.current.scrollLeft = 0;
-                      }}
-                      className="relative px-3.5 py-2 rounded-full text-xs font-mono min-h-[38px]"
-                    >
-                      {selected && (
-                        <motion.span
-                          layoutId="vaultTabPill"
-                          transition={shouldReduceMotion ? { duration: 0.01 } : SPRING_SMOOTH}
-                          className="absolute inset-0 rounded-full bg-[#ff7235]"
-                        />
-                      )}
-                      <span
-                        className={`relative z-10 font-medium ${
-                          selected ? "text-[#08090a]" : "text-[#c4cacd]"
-                        }`}
-                      >
-                        {tab.label}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="hidden sm:flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => scrollFilmstrip(-1)}
-                  className="w-10 h-10 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 flex items-center justify-center text-[#f2f5f1] active:scale-95 transition-[transform,background-color]"
-                  aria-label="Scroll archive left"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollFilmstrip(1)}
-                  className="w-10 h-10 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 flex items-center justify-center text-[#f2f5f1] active:scale-95 transition-[transform,background-color]"
-                  aria-label="Scroll archive right"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
+            <p className="text-xs font-mono text-[#adb3b7]">
+              Select any mockup, screen, or deck slide to inspect fullscreen
+            </p>
           </div>
 
-          {/* Horizontal Perspective Filmstrip */}
-          <div
-            ref={filmstripRef}
-            className="flex gap-5 overflow-x-auto pb-6 snap-x snap-mandatory scrollbar-thin"
-          >
-            {currentVaultItems.map((item, idx) => {
-              const globalOffset =
-                vaultTab === "mockups"
-                  ? 0
-                  : vaultTab === "screens"
-                    ? mockupItems.length
-                    : mockupItems.length + screenItems.length;
-              const isLandscape = item.orientation === "landscape";
-
-              return (
-                <figure
-                  key={`${vaultTab}-${item.src}`}
-                  className={`snap-start shrink-0 rounded-2xl bg-[#12141a] border border-white/[0.08] overflow-hidden flex flex-col ${
-                    isLandscape ? "w-[320px] sm:w-[460px]" : "w-[240px] sm:w-[270px]"
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => openInLightbox(globalOffset, idx)}
-                    className={`relative w-full bg-[#08090a] group text-left focus-visible:outline-none ${
-                      isLandscape
-                        ? "aspect-[16/9] overflow-hidden"
-                        : vaultTab === "mockups"
-                          ? "aspect-[9/17.5] p-4 overflow-visible"
-                          : "aspect-[9/17.5] overflow-hidden"
-                    }`}
-                    aria-label={`Inspect ${item.title} full screen`}
-                  >
-                    {vaultTab === "mockups" && !isLandscape ? (
-                      <Interactive3DPhone
-                        src={item.src}
-                        alt={item.title}
-                        sizes="240px"
-                        maxRotateX={10}
-                        maxRotateY={14}
-                        hoverScale={1.04}
-                        stageClassName="relative w-full h-full aspect-[9/17.5]"
-                        className="w-full h-full"
-                        imageClassName="object-contain drop-shadow-[0_20px_32px_rgba(0,0,0,0.88)]"
-                      />
-                    ) : (
-                      <Image
-                        src={item.src}
-                        alt={item.title}
-                        fill
-                        sizes={isLandscape ? "460px" : "270px"}
-                        className={
-                          isLandscape
-                            ? "object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                            : "object-contain p-2.5 rounded-[24px] group-hover:scale-[1.02] transition-transform duration-300"
-                        }
-                      />
-                    )}
-                    <span className="pointer-events-none absolute bottom-3 right-3 w-9 h-9 rounded-full bg-[#08090a]/85 border border-white/15 flex items-center justify-center text-[#f2f5f1] opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity z-20">
-                      <Maximize2 className="w-4 h-4" aria-hidden="true" />
-                    </span>
-                  </button>
-                  <figcaption className="p-4 border-t border-white/[0.06] flex-1 flex flex-col justify-between gap-1.5">
-                    {item.tag && (
-                      <span className="text-[10px] font-mono text-[#ff8547] uppercase tracking-wider">
-                        {item.tag}
-                      </span>
-                    )}
-                    <h3 className="text-sm font-semibold text-[#f2f5f1]">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-[#adb3b7] line-clamp-2 leading-relaxed">
-                      {item.caption}
-                    </p>
-                  </figcaption>
-                </figure>
-              );
-            })}
-          </div>
+          <MahjongEditorialFeed
+            mockupItems={mockupItems}
+            screenItems={screenItems}
+            slideItems={slideItems}
+            onOpenLightbox={openInLightbox}
+          />
 
           {/* Deliverables & Tooling Summary */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-12 pt-12 border-t border-white/[0.08]">
