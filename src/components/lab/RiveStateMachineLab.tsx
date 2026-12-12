@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { Activity, Volume2, VolumeX, Waves, Zap } from "lucide-react";
+import { Activity, Cpu, Volume2, VolumeX, Waves, Zap } from "lucide-react";
 import { RiveOrbBeacon } from "@/components/RiveOrbBeacon";
 import { RiveSystemSwitch } from "@/components/RiveSystemSwitch";
 import { playTactileSound, type TactileSoundVariant } from "@/lib/tactileAudio";
@@ -26,7 +27,7 @@ function IOSPrefToggle({
       aria-checked={checked}
       aria-label={label}
       onClick={() => onChange(!checked)}
-      className={`relative w-12 h-7 rounded-full p-1 transition-colors border focus-visible:outline-none ${
+      className={`relative w-11 h-6 rounded-full p-0.5 transition-colors border focus-visible:outline-none cursor-pointer ${
         checked ? "bg-[#ff7235] border-[#ffa043]/60" : "bg-[#232630] border-white/15"
       }`}
     >
@@ -35,7 +36,7 @@ function IOSPrefToggle({
         transition={
           reducedMotion ? { duration: 0.01 } : { type: "spring", stiffness: 520, damping: 32 }
         }
-        className={`block w-5 h-5 rounded-full shadow bg-white ${
+        className={`block w-4.5 h-4.5 rounded-full shadow bg-white ${
           checked ? "ml-auto" : "mr-auto"
         }`}
       />
@@ -45,6 +46,24 @@ function IOSPrefToggle({
 
 type StateNodeId = "idle" | "hover" | "active" | "impulse";
 
+const MATERIAL_TRIGGERS = [
+  {
+    id: "ivory" as const,
+    label: "Ivory",
+    src: "/projects/mahjong/tiles/tile_07_antique_ivory.webp",
+  },
+  {
+    id: "jade" as const,
+    label: "Jade",
+    src: "/projects/mahjong/tiles/tile_01_imperial_jade.webp",
+  },
+  {
+    id: "stone" as const,
+    label: "Obsidian",
+    src: "/projects/mahjong/tiles/tile_05_obsidian.webp",
+  },
+];
+
 export function RiveStateMachineLab() {
   const shouldReduceMotion = useReducedMotion();
   const impulseTimerRef = useRef<number | null>(null);
@@ -52,7 +71,6 @@ export function RiveStateMachineLab() {
   const [riveSwitchOn, setRiveSwitchOn] = useState(true);
   const [sfxEnabled, setSfxEnabled] = useState(true);
   const [hapticEnabled, setHapticEnabled] = useState(true);
-  const [ambientEnabled, setAmbientEnabled] = useState(false);
 
   const [orbTaps, setOrbTaps] = useState(0);
   const [orbHovered, setOrbHovered] = useState(false);
@@ -61,9 +79,9 @@ export function RiveStateMachineLab() {
   const [lastSoundVariant, setLastSoundVariant] = useState<string>("jade");
 
   const [eventLog, setEventLog] = useState<string[]>([
-    "SM1.isOn -> true (system-switch.riv ready)",
-    "OrbBeacon.SM1 listening for isHovered / triggerTap",
-    "CoreHaptics.engine armed (.medium tactile impulse)",
+    "SM1.isOn -> true (system-switch.riv live)",
+    "OrbBeacon.SM1 listening: isHovered, triggerTap",
+    "CoreHaptics.engine armed (.rigid micro-impulse)",
   ]);
 
   useEffect(() => {
@@ -92,7 +110,7 @@ export function RiveStateMachineLab() {
     setRiveSwitchOn(next);
     triggerDeviceFeedback(
       next ? "toggle-on" : "toggle-off",
-      `SM1.isOn -> ${next ? "true" : "false"} · Synced Phone Runtime`
+      `SM1.isOn -> ${next ? "true" : "false"} · Synced OLED Runtime`
     );
   };
 
@@ -111,27 +129,52 @@ export function RiveStateMachineLab() {
         : "idle";
 
   const waveformHeights = impulseActive
-    ? [12, 26, 36, 20, 32, 24, 14]
+    ? [14, 30, 42, 22, 36, 26, 16, 28, 12]
     : riveSwitchOn
-      ? [8, 14, 18, 12, 16, 11, 7]
-      : [4, 5, 4, 6, 4, 5, 4];
+      ? [8, 16, 22, 14, 20, 13, 10, 15, 8]
+      : [4, 5, 4, 6, 4, 5, 4, 5, 4];
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-      {/* Left: Dual Rive Runtime Playground & Live State Machine Inspector */}
-      <div className="lg:col-span-6 space-y-5">
+      {/* Left: Dual Rive Runtime Playground, Handoff Specs & Live State Machine Inspector */}
+      <div className="lg:col-span-7 space-y-5">
         <div>
           <span className="text-xs font-mono uppercase tracking-wider text-[#ff8547]">
-            Live Rive Runtimes & State Machine Inputs
+            Live Rive Runtimes &amp; Engineering Handoff
           </span>
-          <h3 className="text-2xl sm:text-3xl font-semibold text-[#f2f5f1] mt-2 mb-3">
-            Synchronized Rive state machines &amp; tactile hardware.
+          <h3 className="text-2xl sm:text-3xl font-semibold text-[#f2f5f1] mt-2 mb-2.5">
+            Synchronized Rive state machines &amp; tactile audio.
           </h3>
           <p className="text-sm sm:text-base text-[#adb3b7] leading-relaxed">
-            Both Rive canvases run live vector state machines connected to the iPhone Pro on the
-            right. Every switch flip or orb tap drives WebAudio acoustic cues and simulated Core
-            Haptics feedback.
+            Real compiled <code className="text-[#e7ece5]">.riv</code> vector runtimes drive the
+            iPhone Pro on the right at 60fps in under 15 KB. Flip the switch or tap the orb to
+            inspect live state inputs, WebAudio acoustic synthesis, and Core Haptics response.
           </p>
+        </div>
+
+        {/* Production Handoff Value Strip */}
+        <div className="grid grid-cols-3 gap-2.5">
+          <div className="rounded-xl bg-[#0a0b0e] border border-white/[0.07] p-3">
+            <div className="text-[10px] font-mono text-[#adb3b7]">Vector Payload</div>
+            <div className="text-sm font-mono font-semibold text-[#f2f5f1] mt-0.5 tabular-nums">
+              ~14 KB .riv
+            </div>
+            <div className="text-[10px] font-mono text-emerald-400">vs ~2.4 MB video</div>
+          </div>
+          <div className="rounded-xl bg-[#0a0b0e] border border-white/[0.07] p-3">
+            <div className="text-[10px] font-mono text-[#adb3b7]">State Machine</div>
+            <div className="text-sm font-mono font-semibold text-[#ff8547] mt-0.5">
+              SM1 Live
+            </div>
+            <div className="text-[10px] font-mono text-[#adb3b7]">isOn · triggerTap</div>
+          </div>
+          <div className="rounded-xl bg-[#0a0b0e] border border-white/[0.07] p-3">
+            <div className="text-[10px] font-mono text-[#adb3b7]">GPU Budget</div>
+            <div className="text-sm font-mono font-semibold text-[#f2f5f1] mt-0.5 tabular-nums">
+              &lt; 0.4ms
+            </div>
+            <div className="text-[10px] font-mono text-[#adb3b7]">iOS · Android · Web</div>
+          </div>
         </div>
 
         {/* Side-by-side Real Rive Interactive Cards */}
@@ -139,7 +182,10 @@ export function RiveStateMachineLab() {
           {/* Card 1: Real system-switch.riv */}
           <div className="rounded-2xl bg-[#0a0b0e] border border-white/[0.08] p-4 flex flex-col items-center justify-between gap-3">
             <div className="w-full flex items-center justify-between text-[11px] font-mono">
-              <span className="text-[#adb3b7]">system-switch.riv</span>
+              <span className="text-[#adb3b7] inline-flex items-center gap-1.5">
+                <Cpu className="w-3 h-3 text-[#ff7235]" aria-hidden="true" />
+                system-switch.riv
+              </span>
               <span className={riveSwitchOn ? "text-[#ff8547]" : "text-[#adb3b7]"}>
                 isOn={String(riveSwitchOn)}
               </span>
@@ -166,7 +212,10 @@ export function RiveStateMachineLab() {
           {/* Card 2: Real orb-beacon.riv */}
           <div className="rounded-2xl bg-[#0a0b0e] border border-white/[0.08] p-4 flex flex-col items-center justify-between gap-3">
             <div className="w-full flex items-center justify-between text-[11px] font-mono">
-              <span className="text-[#adb3b7]">orb-beacon.riv</span>
+              <span className="text-[#adb3b7] inline-flex items-center gap-1.5">
+                <Zap className="w-3 h-3 text-[#ff7235]" aria-hidden="true" />
+                orb-beacon.riv
+              </span>
               <span className="text-[#ff8547] tabular-nums">taps: {orbTaps}</span>
             </div>
             <button
@@ -175,7 +224,7 @@ export function RiveStateMachineLab() {
               onPointerLeave={() => setOrbHovered(false)}
               onClick={handleOrbFire}
               aria-label="Fire Rive orb beacon triggerTap input"
-              className="w-20 h-20 rounded-2xl bg-[#121316] hover:bg-[#181a20] border border-white/10 hover:border-[#ff7235]/50 flex items-center justify-center transition-colors"
+              className="w-20 h-20 rounded-2xl bg-[#121316] hover:bg-[#181a20] border border-white/10 hover:border-[#ff7235]/50 flex items-center justify-center transition-colors cursor-pointer"
             >
               <RiveOrbBeacon size={54} />
             </button>
@@ -185,7 +234,7 @@ export function RiveStateMachineLab() {
           </div>
         </div>
 
-        {/* Live State Graph Pills */}
+        {/* Live State Graph Pills + Event Stream */}
         <div className="rounded-2xl bg-[#0a0b0e] border border-white/[0.08] p-4 space-y-3">
           <div className="flex items-center justify-between text-xs font-mono">
             <span className="text-[#f2f5f1] inline-flex items-center gap-1.5">
@@ -220,7 +269,6 @@ export function RiveStateMachineLab() {
             })}
           </div>
 
-          {/* Live Event Stream */}
           <div
             data-rive-event-log="true"
             className="pt-2 border-t border-white/[0.06] space-y-1 font-mono text-[11px]"
@@ -237,41 +285,98 @@ export function RiveStateMachineLab() {
         </div>
       </div>
 
-      {/* Right: Synchronized iPhone Pro Settings & Core Haptics Monitor */}
-      <div className="lg:col-span-6 flex justify-center">
+      {/* Right: Edge-to-Edge Reactive iPhone Pro Audio-Haptic Engine */}
+      <div className="lg:col-span-5 flex justify-center relative py-2">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center"
+        >
+          <div
+            className={`w-[300px] h-[360px] rounded-full blur-2xl transition-opacity duration-500 ${
+              riveSwitchOn || impulseActive ? "opacity-100" : "opacity-35"
+            }`}
+            style={{
+              background:
+                "radial-gradient(circle, rgba(255,114,53,0.16) 0%, rgba(16,185,129,0.05) 48%, transparent 72%)",
+            }}
+          />
+        </div>
+
         <IPhoneProFrame
           islandState={impulseActive ? "haptic" : "idle"}
           islandLabel={impulseActive ? "Core Haptic" : undefined}
           hapticPulseKey={hapticPulseKey}
+          statusBarTone="light"
+          homeBarTone="light"
+          className="relative z-10"
         >
-          <div className="px-3.5 pt-2 pb-4 flex-1 flex flex-col justify-between bg-[#0a0b0e]">
-            {/* App Screen Header */}
+          {/* Full-Bleed Edge-to-Edge Atmospheric Canvas Behind Dynamic Island & Home Bar */}
+          <div
+            className="relative flex-1 flex flex-col justify-between px-4 pt-12 pb-7 transition-colors duration-500"
+            style={{
+              background: impulseActive
+                ? "radial-gradient(120% 60% at 50% 0%, rgba(255,114,53,0.34) 0%, #11131a 56%, #0b0d12 100%)"
+                : riveSwitchOn
+                  ? "radial-gradient(110% 55% at 50% 0%, rgba(255,114,53,0.2) 0%, #101218 52%, #0a0c10 100%)"
+                  : "linear-gradient(180deg, #12141a 0%, #0a0b0f 100%)",
+            }}
+          >
+            {/* Top Header + Live Taptic Oscilloscope Stage */}
             <div className="space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between pt-1">
                 <div>
                   <div className="text-[10px] font-mono uppercase tracking-wider text-[#ff8547]">
-                    Audio-Haptic Engine
+                    Audio-Haptic Runtime
                   </div>
-                  <h4 className="text-base font-semibold text-[#f2f5f1]">Preferences Sync</h4>
+                  <h4 className="text-[16px] font-semibold text-[#f2f5f1]">
+                    Tactile Engine
+                  </h4>
                 </div>
-                <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-mono text-[#f2f5f1]">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/[0.08] border border-white/12 text-[10px] font-mono text-[#f2f5f1]">
                   {sfxEnabled ? (
                     <Volume2 className="w-3 h-3 text-[#ff7235]" aria-hidden="true" />
                   ) : (
                     <VolumeX className="w-3 h-3 text-[#adb3b7]" aria-hidden="true" />
                   )}
-                  {sfxEnabled ? "SFX On" : "Muted"}
+                  {sfxEnabled ? "Live" : "Muted"}
                 </span>
               </div>
 
-              {/* Interactive iOS Toggles inside Phone */}
-              <div className="rounded-2xl bg-[#14171f] border border-white/[0.09] divide-y divide-white/[0.06] px-3">
+              {/* Reactive Oscilloscope Card */}
+              <div className="rounded-2xl bg-black/35 backdrop-blur-md border border-white/[0.11] p-3.5">
+                <div className="flex items-center justify-between text-[10px] font-mono text-[#adb3b7] mb-2.5">
+                  <span className="inline-flex items-center gap-1.5 text-[#f2f5f1]">
+                    <Waves className="w-3.5 h-3.5 text-[#ff7235]" aria-hidden="true" />
+                    Taptic Waveform
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded bg-[#ff7235]/15 text-[#ff8547]">
+                    {lastSoundVariant}
+                  </span>
+                </div>
+                <div className="h-12 flex items-center justify-center gap-2">
+                  {waveformHeights.map((h, idx) => (
+                    <motion.span
+                      key={idx}
+                      animate={{ height: shouldReduceMotion ? 10 : h }}
+                      transition={{ type: "spring", stiffness: 460, damping: 20 }}
+                      className={`w-1.5 rounded-full transition-colors ${
+                        impulseActive
+                          ? "bg-[#ff8547] shadow-[0_0_10px_rgba(255,114,53,0.7)]"
+                          : riveSwitchOn
+                            ? "bg-[#ff7235]/80"
+                            : "bg-white/25"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Streamlined iOS Settings Rows */}
+              <div className="rounded-2xl bg-white/[0.04] border border-white/[0.09] divide-y divide-white/[0.06] px-3">
                 <div className="py-2.5 flex items-center justify-between gap-2">
                   <div>
-                    <div className="text-xs font-medium text-[#f2f5f1]">Rive Master Runtime</div>
-                    <div className="text-[10px] font-mono text-[#adb3b7]">
-                      Syncs with left .riv switch
-                    </div>
+                    <div className="text-xs font-medium text-[#f2f5f1]">Rive Master Sync</div>
+                    <div className="text-[10px] font-mono text-[#adb3b7]">SM1.isOn input</div>
                   </div>
                   <IOSPrefToggle
                     checked={riveSwitchOn}
@@ -283,10 +388,8 @@ export function RiveStateMachineLab() {
 
                 <div className="py-2.5 flex items-center justify-between gap-2">
                   <div>
-                    <div className="text-xs font-medium text-[#f2f5f1]">Acoustic SFX</div>
-                    <div className="text-[10px] font-mono text-[#adb3b7]">
-                      WebAudio physical synth
-                    </div>
+                    <div className="text-xs font-medium text-[#f2f5f1]">Acoustic Synth</div>
+                    <div className="text-[10px] font-mono text-[#adb3b7]">WebAudio resonance</div>
                   </div>
                   <IOSPrefToggle
                     checked={sfxEnabled}
@@ -303,9 +406,7 @@ export function RiveStateMachineLab() {
                 <div className="py-2.5 flex items-center justify-between gap-2">
                   <div>
                     <div className="text-xs font-medium text-[#f2f5f1]">Core Haptics</div>
-                    <div className="text-[10px] font-mono text-[#adb3b7]">
-                      Micro-impulse feedback
-                    </div>
+                    <div className="text-[10px] font-mono text-[#adb3b7]">Shell micro-impulse</div>
                   </div>
                   <IOSPrefToggle
                     checked={hapticEnabled}
@@ -318,76 +419,36 @@ export function RiveStateMachineLab() {
                     reducedMotion={shouldReduceMotion}
                   />
                 </div>
-
-                <div className="py-2.5 flex items-center justify-between gap-2">
-                  <div>
-                    <div className="text-xs font-medium text-[#f2f5f1]">Ambient Score</div>
-                    <div className="text-[10px] font-mono text-[#adb3b7]">
-                      Adaptive board soundbed
-                    </div>
-                  </div>
-                  <IOSPrefToggle
-                    checked={ambientEnabled}
-                    onChange={(next) => {
-                      setAmbientEnabled(next);
-                      triggerDeviceFeedback(
-                        next ? "toggle-on" : "toggle-off",
-                        `Audio.ambientScore -> ${next}`
-                      );
-                    }}
-                    label="Toggle Ambient Score"
-                    reducedMotion={shouldReduceMotion}
-                  />
-                </div>
-              </div>
-
-              {/* Core Haptics Oscilloscope Visualizer inside Phone */}
-              <div className="rounded-2xl bg-[#12141a] border border-white/[0.08] p-3">
-                <div className="flex items-center justify-between text-[10px] font-mono text-[#adb3b7] mb-2">
-                  <span className="inline-flex items-center gap-1 text-[#f2f5f1]">
-                    <Waves className="w-3 h-3 text-[#ff7235]" aria-hidden="true" />
-                    Taptic Waveform
-                  </span>
-                  <span className="text-[#ff8547]">{lastSoundVariant}</span>
-                </div>
-                <div className="h-10 flex items-center justify-center gap-1.5">
-                  {waveformHeights.map((h, idx) => (
-                    <motion.span
-                      key={idx}
-                      animate={{ height: shouldReduceMotion ? 10 : h }}
-                      transition={{ type: "spring", stiffness: 450, damping: 20 }}
-                      className={`w-1.5 rounded-full ${
-                        impulseActive || riveSwitchOn ? "bg-[#ff7235]" : "bg-white/25"
-                      }`}
-                    />
-                  ))}
-                </div>
               </div>
             </div>
 
-            {/* Tactile Material Sound Tester inside Phone */}
-            <div className="space-y-1.5 pt-2">
+            {/* Bottom 3D PBR Material Sound Deck (Safe-Area Above Floating Home Indicator) */}
+            <div className="space-y-2 pt-2">
               <div className="text-[10px] font-mono text-[#adb3b7] flex items-center justify-between">
-                <span>Test Tactile Material Clicks</span>
+                <span>Tap Material for Sound + Haptic</span>
                 <Zap className="w-3 h-3 text-[#ff7235]" aria-hidden="true" />
               </div>
-              <div className="grid grid-cols-3 gap-1.5">
-                {(
-                  [
-                    { id: "ivory" as const, label: "Ivory" },
-                    { id: "jade" as const, label: "Jade" },
-                    { id: "stone" as const, label: "Obsidian" },
-                  ] as const
-                ).map((mat) => (
+              <div className="grid grid-cols-3 gap-2">
+                {MATERIAL_TRIGGERS.map((mat) => (
                   <button
                     key={mat.id}
                     type="button"
                     onClick={() =>
                       triggerDeviceFeedback(mat.id, `MaterialTap.${mat.id}() -> Synth + Haptic`)
                     }
-                    className="tm-press min-h-[36px] rounded-xl bg-white/[0.06] hover:bg-[#ff7235]/20 border border-white/10 hover:border-[#ff7235]/50 text-[11px] font-mono text-[#f2f5f1] transition-colors"
+                    className="tm-press rounded-xl bg-white/[0.06] hover:bg-[#ff7235]/20 border border-white/[0.11] hover:border-[#ff7235]/55 p-2 flex flex-col items-center gap-1.5 transition-colors cursor-pointer"
                   >
-                    {mat.label}
+                    <div className="relative w-8 h-10">
+                      <Image
+                        src={mat.src}
+                        alt={mat.label}
+                        fill
+                        sizes="40px"
+                        unoptimized
+                        className="object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.65)]"
+                      />
+                    </div>
+                    <span className="text-[10px] font-mono text-[#f2f5f1]">{mat.label}</span>
                   </button>
                 ))}
               </div>

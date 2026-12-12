@@ -13,19 +13,19 @@ const LAB_TABS: { id: LabTab; label: string; sub: string; icon: React.ReactNode 
   {
     id: "checkout-sheet",
     label: "Express Bottom Sheet",
-    sub: "Multi-detent drag, spring tuner & Dynamic Island",
+    sub: "iOS depth push, live k/c spring solver & Dynamic Island",
     icon: <Smartphone className="w-4 h-4" aria-hidden="true" />,
   },
   {
     id: "rive-haptics",
     label: "Rive State Machines",
-    sub: "Live .riv canvases, audio synth & Core Haptics",
+    sub: "Live .riv vector runtime, 3D tile synth & Core Haptics",
     icon: <Cpu className="w-4 h-4" aria-hidden="true" />,
   },
   {
     id: "thumb-zone",
     label: "Thumb-Zone Ergonomics",
-    sub: "Biomechanical reach probe & 5-tap speed test",
+    sub: "Fitts's Law telemetry, reach arcs & 5-tap speed test",
     icon: <Hand className="w-4 h-4" aria-hidden="true" />,
   },
 ];
@@ -96,28 +96,41 @@ export function InteractiveSystemLab() {
         </div>
 
         {/* Prototype Stage Container */}
-        <div className="rounded-3xl bg-[#121316] border border-white/[0.09] p-4 sm:p-10">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeTab}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={
-                shouldReduceMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, y: -6, transition: { duration: 0.14 } }
-              }
-              transition={
-                shouldReduceMotion
-                  ? { duration: 0.01 }
-                  : { type: "spring", stiffness: 260, damping: 26 }
-              }
-            >
-              {activeTab === "checkout-sheet" && <ExpressSheetLab />}
-              {activeTab === "rive-haptics" && <RiveStateMachineLab />}
-              {activeTab === "thumb-zone" && <ThumbZoneLab />}
-            </motion.div>
-          </AnimatePresence>
+        <div className="isolate rounded-3xl bg-[#101216] border border-white/[0.1] overflow-hidden shadow-[0_32px_90px_-24px_rgba(0,0,0,0.85)]">
+          {/* Studio Telemetry Header Strip */}
+          <div className="px-5 sm:px-8 py-3 bg-[#14171D] border-b border-white/[0.07] flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-[#9EA5A9]">
+            <span className="inline-flex items-center gap-2 text-[#e7ece5]">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true" />
+              Live Interactive Runtime · 9:19.5 OLED Pro
+            </span>
+            <span className="text-[#8E9599]">
+              60fps Spring Solver · WebAudio Synth · Compiled Rive .riv
+            </span>
+          </div>
+
+          <div className="p-5 sm:p-10 bg-[radial-gradient(ellipse_80%_60%_at_25%_45%,rgba(255,255,255,0.025)_0%,transparent_70%)]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: -6, transition: { duration: 0.14 } }
+                }
+                transition={
+                  shouldReduceMotion
+                    ? { duration: 0.01 }
+                    : { type: "spring", stiffness: 260, damping: 26 }
+                }
+              >
+                {activeTab === "checkout-sheet" && <ExpressSheetLab />}
+                {activeTab === "rive-haptics" && <RiveStateMachineLab />}
+                {activeTab === "thumb-zone" && <ThumbZoneLab />}
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>
