@@ -39,7 +39,7 @@ import {
 } from "./mahjongStoryData";
 import { StickyGameplayStage, SensoryAndFunnelLab } from "./GameplaySimulator";
 import { Interactive3DPhone } from "./Interactive3DPhone";
-import { MahjongEditorialFeed } from "./MahjongEditorialFeed";
+import { MahjongEditorialFeed, type MahjongLightboxGroup } from "./MahjongEditorialFeed";
 
 const SPRING_SNAPPY = { type: "spring" as const, stiffness: 400, damping: 30, mass: 1 };
 const SPRING_SMOOTH = { type: "spring" as const, stiffness: 200, damping: 24, mass: 1 };
@@ -147,48 +147,63 @@ export function ExpeditionMahjongStory({
     MONETIZATION_MODES.find((m) => m.id === activeMonetizationId) ?? MONETIZATION_MODES[0];
 
   // Act VI: Editorial Feed + Lightbox
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [lightboxState, setLightboxState] = useState<{
+    group: MahjongLightboxGroup;
+    index: number;
+  } | null>(null);
 
   const mockupItems: ProjectScreen[] = project.mockups ?? [];
   const screenItems: ProjectScreen[] = project.screens;
-  const slideItems: ProjectScreen[] = (project.slides ?? []).map((src, idx) => ({
+  const slideItems: ProjectScreen[] = (project.slides ?? []).map((src) => ({
     src,
-    title: `${project.title} · Presentation Slide ${String(idx + 1).padStart(2, "0")}`,
+    title: `${project.title} · 4K Presentation Board`,
     caption: "4K widescreen product case study deck board with updated 3D device mockups.",
     orientation: "landscape",
-    tag: `Slide ${String(idx + 1).padStart(2, "0")} / ${project.slides.length}`,
+    tag: "4K Deck",
   }));
 
-  const allLightboxItems = [...mockupItems, ...screenItems, ...slideItems];
+  const lightboxItems =
+    lightboxState === null
+      ? []
+      : lightboxState.group === "slides"
+        ? slideItems
+        : lightboxState.group === "screens"
+          ? screenItems
+          : mockupItems;
 
-  const openInLightbox = (groupOffset: number, idx: number) => {
+  const openInLightbox = (group: MahjongLightboxGroup, index: number) => {
     playTactileSound("ivory", soundEnabled);
-    setLightboxIndex(groupOffset + idx);
+    setLightboxState({ group, index });
   };
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (lightboxIndex === null) return;
-      if (e.key === "Escape") setLightboxIndex(null);
+      if (lightboxState === null || lightboxItems.length === 0) return;
+      if (e.key === "Escape") setLightboxState(null);
       if (e.key === "ArrowRight") {
-        setLightboxIndex((prev) =>
-          prev === null ? null : (prev + 1) % allLightboxItems.length
+        setLightboxState((prev) =>
+          prev === null
+            ? null
+            : { ...prev, index: (prev.index + 1) % lightboxItems.length }
         );
       }
       if (e.key === "ArrowLeft") {
-        setLightboxIndex((prev) =>
+        setLightboxState((prev) =>
           prev === null
             ? null
-            : (prev - 1 + allLightboxItems.length) % allLightboxItems.length
+            : {
+                ...prev,
+                index: (prev.index - 1 + lightboxItems.length) % lightboxItems.length,
+              }
         );
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [lightboxIndex, allLightboxItems.length]);
+  }, [lightboxState, lightboxItems.length]);
 
   const activeLightboxItem =
-    lightboxIndex !== null ? allLightboxItems[lightboxIndex] : null;
+    lightboxState !== null ? lightboxItems[lightboxState.index] ?? null : null;
 
   return (
     <article className="bg-[#08090a] text-[#f2f5f1] overflow-x-clip relative">
@@ -1025,9 +1040,7 @@ export function ExpeditionMahjongStory({
           </div>
 
           <MahjongEditorialFeed
-            mockupItems={mockupItems}
-            screenItems={screenItems}
-            slideItems={slideItems}
+            slideCount={slideItems.length}
             onOpenLightbox={openInLightbox}
           />
 
@@ -1100,13 +1113,13 @@ export function ExpeditionMahjongStory({
       </section>
 
       {/* Accessible Fullscreen Lightbox */}
-      {activeLightboxItem && lightboxIndex !== null && (
+      {activeLightboxItem && lightboxState !== null && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={activeLightboxItem.title}
           className="fixed inset-0 z-50 bg-[#08090a]/95 backdrop-blur-md flex flex-col justify-between p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6"
-          onClick={() => setLightboxIndex(null)}
+          onClick={() => setLightboxState(null)}
         >
           <div
             className="max-w-6xl w-full mx-auto flex items-start sm:items-center justify-between gap-3"
@@ -1122,7 +1135,7 @@ export function ExpeditionMahjongStory({
             </div>
             <button
               type="button"
-              onClick={() => setLightboxIndex(null)}
+              onClick={() => setLightboxState(null)}
               className="shrink-0 min-w-[44px] min-h-[44px] rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-[#f2f5f1] flex items-center justify-center transition-colors"
               aria-label="Close screen preview"
             >
@@ -1150,24 +1163,31 @@ export function ExpeditionMahjongStory({
             <button
               type="button"
               onClick={() =>
-                setLightboxIndex(
-                  (lightboxIndex - 1 + allLightboxItems.length) % allLightboxItems.length
+                setLightboxState((prev) =>
+                  prev === null
+                    ? null
+                    : {
+                        ...prev,
+                        index:
+                          (prev.index - 1 + lightboxItems.length) % lightboxItems.length,
+                      }
                 )
               }
-              className="min-h-[44px] px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-mono text-[#f2f5f1] inline-flex items-center gap-2 transition-colors"
+              className="min-h-[44px] px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-mono text-[#f2f5f1] inline-flex items-center gap-2 transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
               Prev
             </button>
-            <span className="text-xs font-mono text-[#adb3b7] tabular-nums">
-              {lightboxIndex + 1} / {allLightboxItems.length}
-            </span>
             <button
               type="button"
               onClick={() =>
-                setLightboxIndex((lightboxIndex + 1) % allLightboxItems.length)
+                setLightboxState((prev) =>
+                  prev === null
+                    ? null
+                    : { ...prev, index: (prev.index + 1) % lightboxItems.length }
+                )
               }
-              className="min-h-[44px] px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-mono text-[#f2f5f1] inline-flex items-center gap-2 transition-colors"
+              className="min-h-[44px] px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-mono text-[#f2f5f1] inline-flex items-center gap-2 transition-colors cursor-pointer"
             >
               Next
               <ChevronRight className="w-4 h-4" />

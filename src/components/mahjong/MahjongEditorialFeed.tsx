@@ -3,14 +3,13 @@
 import React from "react";
 import Image from "next/image";
 import { ArrowRight, Maximize2 } from "lucide-react";
-import type { ProjectScreen } from "@/types/portfolio";
 import { PBR_MATERIALS } from "./mahjongStoryData";
 
+export type MahjongLightboxGroup = "mockups" | "screens" | "slides";
+
 interface MahjongEditorialFeedProps {
-  mockupItems: ProjectScreen[];
-  screenItems: ProjectScreen[];
-  slideItems: ProjectScreen[];
-  onOpenLightbox: (groupOffset: number, index: number) => void;
+  slideCount: number;
+  onOpenLightbox: (group: MahjongLightboxGroup, index: number) => void;
 }
 
 const MAHJONG_PALETTE = [
@@ -106,13 +105,9 @@ function PortraitDeviceButton({
  * unifying 3D hardware mockups, flat portrait specs, PBR tile renders, and 4K deck boards.
  */
 export function MahjongEditorialFeed({
-  mockupItems,
-  screenItems,
-  slideItems,
+  slideCount,
   onOpenLightbox,
 }: MahjongEditorialFeedProps) {
-  const screenOffset = mockupItems.length;
-  const slideOffset = mockupItems.length + screenItems.length;
 
   return (
     <div
@@ -182,7 +177,7 @@ export function MahjongEditorialFeed({
               label="Home Hub"
               variant="3d"
               sizeClass="w-full max-w-[205px]"
-              onClick={() => onOpenLightbox(0, 0)}
+              onClick={() => onOpenLightbox("mockups", 0)}
             />
             <div className="w-full max-w-[235px] -translate-y-2 sm:-translate-y-5">
               <PortraitDeviceButton
@@ -191,7 +186,7 @@ export function MahjongEditorialFeed({
                 label="3D Core Board"
                 variant="3d"
                 sizeClass="w-full"
-                onClick={() => onOpenLightbox(0, 1)}
+                onClick={() => onOpenLightbox("mockups", 1)}
               />
             </div>
             <PortraitDeviceButton
@@ -200,7 +195,7 @@ export function MahjongEditorialFeed({
               label="Victory Loop"
               variant="3d"
               sizeClass="w-full max-w-[205px]"
-              onClick={() => onOpenLightbox(0, 2)}
+              onClick={() => onOpenLightbox("mockups", 2)}
             />
           </div>
         </div>
@@ -373,14 +368,14 @@ export function MahjongEditorialFeed({
                 alt="Home Hub 3D iPhone mockup"
                 label="3D Home Hub"
                 variant="3d"
-                onClick={() => onOpenLightbox(0, 0)}
+                onClick={() => onOpenLightbox("mockups", 0)}
               />
               <PortraitDeviceButton
                 src="/projects/mahjong/screens/02_gameplay_board.webp"
                 alt="Core 3D tile board flat UI spec"
                 label="Flat Board UI"
                 variant="flat"
-                onClick={() => onOpenLightbox(screenOffset, 1)}
+                onClick={() => onOpenLightbox("screens", 1)}
               />
             </div>
           </div>
@@ -424,14 +419,14 @@ export function MahjongEditorialFeed({
                 alt="Low-friction deadlock recovery bottom sheet UI"
                 label="Recovery Sheet"
                 variant="flat"
-                onClick={() => onOpenLightbox(screenOffset, 3)}
+                onClick={() => onOpenLightbox("screens", 3)}
               />
               <PortraitDeviceButton
                 src="/projects/mahjong/mockups/03_victory_upright.webp"
                 alt="Victory celebration 3D iPhone mockup"
                 label="3D Victory"
                 variant="3d"
-                onClick={() => onOpenLightbox(0, 2)}
+                onClick={() => onOpenLightbox("mockups", 2)}
               />
             </div>
           </div>
@@ -472,7 +467,7 @@ export function MahjongEditorialFeed({
                 label="No-Ads $4.99"
                 variant="3d"
                 sizeClass="w-[165px] sm:w-full max-w-[175px]"
-                onClick={() => onOpenLightbox(0, 4)}
+                onClick={() => onOpenLightbox("mockups", 4)}
               />
               <PortraitDeviceButton
                 src="/projects/mahjong/mockups/06_subscription_upright.webp"
@@ -480,7 +475,7 @@ export function MahjongEditorialFeed({
                 label="VIP $1.99/mo"
                 variant="3d"
                 sizeClass="w-[165px] sm:w-full max-w-[175px]"
-                onClick={() => onOpenLightbox(0, 5)}
+                onClick={() => onOpenLightbox("mockups", 5)}
               />
               <PortraitDeviceButton
                 src="/projects/mahjong/mockups/04_bonus_reward_upright.webp"
@@ -488,7 +483,7 @@ export function MahjongEditorialFeed({
                 label="Booster Chest"
                 variant="3d"
                 sizeClass="w-[165px] sm:w-full max-w-[175px]"
-                onClick={() => onOpenLightbox(0, 3)}
+                onClick={() => onOpenLightbox("mockups", 3)}
               />
             </div>
           </div>
@@ -496,10 +491,10 @@ export function MahjongEditorialFeed({
       </div>
 
       {/* ====================================================================
-          PLATE 4: CARE FLOWS & 4K PRESENTATION DECK HIGHLIGHTS (STONE)
+          PLATE 4: SENSORY CARE & RETENTION FLOWS (STONE)
          ==================================================================== */}
-      <div className="bg-[#F5F4F2] text-[#141718] px-6 sm:px-10 lg:px-14 py-14 sm:py-20 space-y-14">
-        {/* Top Row: Settings & Two-Step Sentiment Rating */}
+      <div className="bg-[#F5F4F2] text-[#141718] px-6 sm:px-10 lg:px-14 py-14 sm:py-20">
+        {/* Settings & Two-Step Sentiment Rating */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5 space-y-4">
             <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#686D6B]">
@@ -532,41 +527,17 @@ export function MahjongEditorialFeed({
               alt="Audio, haptics, and cloud sync settings 3D mockup"
               label="Sensory Settings"
               variant="3d"
-              onClick={() => onOpenLightbox(0, 6)}
+              onClick={() => onOpenLightbox("mockups", 6)}
             />
             <PortraitDeviceButton
               src="/projects/mahjong/mockups/08_rate_us_upright.webp"
               alt="Two-step contextual rating bottom sheet 3D mockup"
               label="Rate-Us Sheet"
               variant="3d"
-              onClick={() => onOpenLightbox(0, 7)}
+              onClick={() => onOpenLightbox("mockups", 7)}
             />
           </div>
         </div>
-
-        {/* Bottom Row: Direct 4K Presentation Deck Lightbox Trigger */}
-        {slideItems.length > 0 && (
-          <div className="pt-10 border-t border-black/[0.08]">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#686D6B] mb-1.5">
-                  4K Presentation Deck
-                </p>
-                <h4 className="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#141718]">
-                  Widescreen case study boards ({slideItems.length} slides)
-                </h4>
-              </div>
-              <button
-                type="button"
-                onClick={() => onOpenLightbox(slideOffset, 0)}
-                className="tm-press min-h-[44px] px-5 py-2.5 rounded-full bg-[#141718] hover:bg-[#262B2D] text-[#F2F5F1] text-xs font-mono inline-flex items-center gap-2 self-start sm:self-auto shrink-0 transition-colors cursor-pointer"
-              >
-                <Maximize2 className="w-3.5 h-3.5 text-[#ff7235]" aria-hidden="true" />
-                Browse all {slideItems.length} slides
-              </button>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* ====================================================================
@@ -650,6 +621,32 @@ export function MahjongEditorialFeed({
           </div>
         </div>
       </div>
+
+      {/* ====================================================================
+          PLATE 6: FINAL 4K PRESENTATION DECK BAR
+         ==================================================================== */}
+      {slideCount > 0 && (
+        <div className="bg-[#F5F4F2] text-[#141718] px-6 sm:px-10 lg:px-14 py-9 sm:py-11 border-t border-black/[0.08]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#686D6B] mb-1.5">
+                4K Presentation Deck
+              </p>
+              <h4 className="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#141718]">
+                Widescreen case study boards ({slideCount} slides)
+              </h4>
+            </div>
+            <button
+              type="button"
+              onClick={() => onOpenLightbox("slides", 0)}
+              className="tm-press min-h-[44px] px-5 py-2.5 rounded-full bg-[#141718] hover:bg-[#262B2D] text-[#F2F5F1] text-xs font-mono inline-flex items-center gap-2 self-start sm:self-auto shrink-0 transition-colors cursor-pointer"
+            >
+              <Maximize2 className="w-3.5 h-3.5 text-[#ff7235]" aria-hidden="true" />
+              Browse all {slideCount} slides
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
