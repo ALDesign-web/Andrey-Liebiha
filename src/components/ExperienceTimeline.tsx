@@ -100,7 +100,7 @@ export function ExperienceTimeline() {
         </div>
 
         {/* Hierarchical Role Bento (7+5 flagship roles on top, 6+6 earlier foundation below) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-10 sm:mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
           {EXPERIENCE_TIMELINE.map((exp, idx) => {
             const isCurrent = idx === 0;
             return (
