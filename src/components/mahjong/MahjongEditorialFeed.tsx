@@ -543,7 +543,7 @@ export function MahjongEditorialFeed({
       {/* ====================================================================
           PLATE 5: 50/50 SPLIT CLOSER (LIGHT PRINCIPLES + DARK FRAMELESS TILES)
          ==================================================================== */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 border-t border-black/[0.08]">
+      <div className="grid grid-cols-1 lg:grid-cols-2 bg-[#EAE9E5]">
         {/* Left Half: Warm Parchment Mobile Craft Principles */}
         <div className="bg-[#EAE9E5] text-[#141718] px-6 sm:px-10 lg:px-12 py-12 sm:py-16 flex flex-col justify-center gap-10">
           <div>
@@ -626,7 +626,7 @@ export function MahjongEditorialFeed({
           PLATE 6: FINAL 4K PRESENTATION DECK BAR
          ==================================================================== */}
       {slideCount > 0 && (
-        <div className="bg-[#F5F4F2] text-[#141718] px-6 sm:px-10 lg:px-14 py-9 sm:py-11 border-t border-black/[0.08]">
+        <div className="bg-[#F5F4F2] text-[#141718] px-6 sm:px-10 lg:px-14 py-9 sm:py-11">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#686D6B] mb-1.5">
