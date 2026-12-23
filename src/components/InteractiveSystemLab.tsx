@@ -37,7 +37,7 @@ export function InteractiveSystemLab() {
   return (
     <section
       id="lab"
-      className="py-16 sm:py-28 border-b border-white/[0.06] relative"
+      className="py-16 sm:py-28 bg-[#08090a] border-b border-white/[0.06] relative"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}

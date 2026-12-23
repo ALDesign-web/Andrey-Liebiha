@@ -21,7 +21,7 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="py-16 sm:py-24 bg-[#12100f]/45 relative z-10"
+      className="py-16 sm:py-24 bg-[#0d0f12] relative"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Closing Conversion Block */}

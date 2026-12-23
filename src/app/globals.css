@@ -11,10 +11,10 @@
 }
 
 :root {
-  --background: #070809;
+  --background: #08090a;
   --foreground: #f2f5f1;
   --surface: #121316;
-  --surface-alt: #12100f;
+  --surface-alt: #0d0f12;
   --surface-hover: #181a20;
   --steel: #adb3b7;
   --chalk: #e7ece5;
@@ -255,7 +255,7 @@ body:has([data-mobile-nav-open="true"]) {
 }
 
 ::-webkit-scrollbar-track {
-  background: #070809;
+  background: #08090a;
 }
 
 ::-webkit-scrollbar-thumb {
