@@ -101,7 +101,9 @@ export function IPhoneProFrame({
         className={`isolate [transform:translateZ(0)] relative w-full h-full rounded-[39px] bg-[#08090c] overflow-hidden ring-1 ring-black/95 ${screenClassName}`}
       >
         {/* Full-Bleed Screen Content (fills 100% behind Dynamic Island & Home Indicator) */}
-        <div className="absolute inset-0 flex flex-col overflow-hidden">{children}</div>
+        <div className="isolate [transform:translateZ(0)] absolute inset-0 rounded-[39px] flex flex-col overflow-hidden">
+          {children}
+        </div>
 
         {/* Floating Top iOS Status Row & Live Morphing Dynamic Island (Transparent Overlay) */}
         <div

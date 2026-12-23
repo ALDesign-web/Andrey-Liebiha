@@ -15,7 +15,7 @@ export function DesignPillars() {
   return (
     <section
       id="pillars"
-      className="py-16 sm:py-28 bg-[#0d0f12] border-b border-white/[0.06] relative"
+      className="py-16 sm:py-28 bg-[#12100f]/45 border-b border-white/[0.06] relative"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">

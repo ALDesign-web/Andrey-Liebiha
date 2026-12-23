@@ -297,16 +297,16 @@ export function ExpressSheetLab() {
           springConfig={{ stiffness, damping, mass }}
           className="relative z-10"
         >
-          {/* Obsidian depth backdrop revealed as parent PDP scales down (iOS UISheetPresentationController) */}
-          <div className="relative flex-1 bg-[#050608] overflow-hidden">
+          {/* Obsidian depth backdrop revealed only on expanded detent (native iOS UISheetPresentationController) */}
+          <div className="relative flex-1 rounded-[39px] bg-[#050608] overflow-hidden">
             <motion.div
               animate={
                 shouldReduceMotion
-                  ? { scale: 1, y: 0, borderRadius: 0 }
+                  ? { scale: 1, y: 0, borderRadius: 39 }
                   : {
-                      scale: detent === "expanded" ? 0.92 : detent === "half" ? 0.965 : 1,
-                      y: detent === "expanded" ? 14 : detent === "half" ? 6 : 0,
-                      borderRadius: detent === "closed" ? 0 : 24,
+                      scale: detent === "expanded" ? 0.92 : 1,
+                      y: detent === "expanded" ? 12 : 0,
+                      borderRadius: detent === "expanded" ? 28 : 39,
                     }
               }
               transition={
@@ -314,7 +314,7 @@ export function ExpressSheetLab() {
                   ? { duration: 0.01 }
                   : { type: "spring", stiffness, damping, mass }
               }
-              className="absolute inset-0 flex flex-col justify-between bg-[#101218] overflow-hidden origin-top"
+              className="isolate [transform:translateZ(0)] absolute inset-0 flex flex-col justify-between bg-[#101218] overflow-hidden origin-top will-change-transform"
             >
               {/* Full-Bleed Edge-to-Edge Collector Cover Behind Dynamic Island */}
               <div className="relative h-[58%] w-full overflow-hidden bg-[#ECE9E2]">
